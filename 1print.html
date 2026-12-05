@@ -451,9 +451,10 @@
     ];
 
     let sheetScoreData = {};
-    let remarksByCompany = {};
     let refHeadcountMap = {};
     let companyColsList = [];
+    let companyColLetterMap = {};
+    const commentCache = {};
 
     async function fetchGviz(sheetName) {
       const controller = new AbortController();
@@ -470,6 +471,22 @@
       } finally {
         clearTimeout(timer);
       }
+    }
+
+    // 直接指定單一 cell（例如 M75:M75、I75:I75）讀取 data
+    async function fetchSingleCellGviz(sheetName, cellRef) {
+      const range = `${cellRef}:${cellRef}`;
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&range=${encodeURIComponent(range)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`無法讀取 ${cellRef}`);
+      const text = await res.text();
+      const start = text.indexOf('{');
+      const end = text.lastIndexOf('}');
+      if (start === -1 || end === -1) return '';
+      const json = JSON.parse(text.slice(start, end + 1));
+      const cell = json?.table?.rows?.[0]?.c?.[0];
+      if (!cell) return '';
+      return String(cell.v ?? cell.f ?? '').trim();
     }
 
     function cellVal(cell) {
@@ -507,57 +524,43 @@
     function parseScores(gviz) {
       const rows = gviz?.table?.rows || [];
       companyColsList = [];
+      companyColLetterMap = {};
 
-      // 1. 先從 cols label 搵分隊編號（支援純數字如 12, 89, 145, 162, 220，或組合如 40+74+97+171+242）
       (gviz?.table?.cols || []).forEach((col, idx) => {
         if (idx >= 2 && col.label) {
           const lbl = col.label.trim();
           if (isCompanyHeaderValue(lbl)) {
-            companyColsList.push({ company: lbl, colIndex: idx, colLetter: colIdxToLetter(idx) });
+            const letter = colIdxToLetter(idx);
+            companyColsList.push({ company: lbl, colIndex: idx, colLetter: letter });
+            companyColLetterMap[lbl] = letter;
           }
         }
       });
 
-      // 2. 若 cols label 無分隊編號，從資料列搵包含多個分隊編號嘅列
       if (companyColsList.length === 0) {
         for (const r of rows) {
           const found = [];
           (r.c || []).forEach((c, idx) => {
             const v = cellVal(c);
             if (idx >= 2 && isCompanyHeaderValue(v)) {
-              found.push({ company: v, colIndex: idx, colLetter: colIdxToLetter(idx) });
+              const letter = colIdxToLetter(idx);
+              found.push({ company: v, colIndex: idx, colLetter: letter });
             }
           });
           if (found.length >= 2) {
-            companyColsList.push(...found);
+            found.forEach(item => {
+              companyColsList.push(item);
+              companyColLetterMap[item.company] = item.colLetter;
+            });
             break;
           }
         }
       }
 
       sheetScoreData = {};
-      remarksByCompany = {};
       companyColsList.forEach(c => {
         sheetScoreData[c.company] = {};
-        remarksByCompany[c.company] = { comment: '', colLetter: c.colLetter };
       });
-
-      // 直接搵出 A 欄為「評語」嗰一列並按各分隊欄取出評語
-      let remarkRowCells = null;
-      for (const r of rows) {
-        const c = r.c || [];
-        const aVal = cellVal(c[0]);
-        if (aVal === '評語') {
-          remarkRowCells = c;
-          break;
-        }
-      }
-
-      if (remarkRowCells) {
-        companyColsList.forEach(comp => {
-          remarksByCompany[comp.company].comment = cellVal(remarkRowCells[comp.colIndex]);
-        });
-      }
 
       rows.forEach(r => {
         const c = r.c || [];
@@ -568,6 +571,47 @@
           if (!isNaN(num)) sheetScoreData[comp.company][k] = num;
         });
       });
+    }
+
+    async function loadTeamRow75Comment(companyId, colLetter) {
+      const remarksEl = document.getElementById('remarksContent');
+      const statusBar = document.getElementById('statusBar');
+
+      if (!colLetter || colLetter === '?') {
+        remarksEl.textContent = commentCache[companyId] || '';
+        statusBar.textContent = `✅ 分隊 ${companyId} ｜ 評語：空白（可直接點擊評語線輸入）`;
+        statusBar.style.color = '#1e7e34';
+        return;
+      }
+
+      const cellRef = `${colLetter}75`;
+      if (Object.prototype.hasOwnProperty.call(commentCache, companyId)) {
+        const cached = commentCache[companyId];
+        remarksEl.textContent = cached;
+        statusBar.textContent = `✅ 分隊 ${companyId}（儲存格：${cellRef}）｜ 評語：${cached ? '已讀取' : '空白（可直接點擊評語線輸入）'}`;
+        statusBar.style.color = '#1e7e34';
+        return;
+      }
+
+      remarksEl.textContent = '';
+      statusBar.textContent = `正在讀取分隊 ${companyId} 儲存格 ${cellRef}...`;
+      statusBar.style.color = '#666';
+
+      try {
+        const comment = await fetchSingleCellGviz(TAB_SCORES, cellRef);
+        commentCache[companyId] = comment;
+
+        if (document.getElementById('companySelect').value === companyId) {
+          remarksEl.textContent = comment;
+          statusBar.textContent = `✅ 分隊 ${companyId}（儲存格：${cellRef}）｜ 評語：${comment ? '已讀取' : '空白（可直接點擊評語線輸入）'}`;
+          statusBar.style.color = '#1e7e34';
+        }
+      } catch (err) {
+        if (document.getElementById('companySelect').value === companyId) {
+          statusBar.textContent = `⚠️ 讀取 ${cellRef} 失敗（可直接點擊評語線輸入）：${err.message}`;
+          statusBar.style.color = '#d93025';
+        }
+      }
     }
 
     function renderSheet(companyId) {
@@ -622,12 +666,8 @@
         cmdTbody.appendChild(tr);
       });
 
-      const rObj = remarksByCompany[companyId] || { comment: '', colLetter: '?' };
-      document.getElementById('remarksContent').textContent = rObj.comment || '';
-
-      const statusBar = document.getElementById('statusBar');
-      statusBar.textContent = `✅ 分隊 ${companyId}（${rObj.colLetter}欄）｜ 評語：${rObj.comment ? '已讀取' : '空白（亦可直接點擊評語線輸入）'}`;
-      statusBar.style.color = '#1e7e34';
+      const colLetter = companyColLetterMap[companyId] || '';
+      loadTeamRow75Comment(companyId, colLetter);
     }
 
     async function init() {
@@ -650,10 +690,11 @@
           companyColsList.forEach(c => {
             const opt = document.createElement('option');
             opt.value = c.company;
-            opt.textContent = `${c.company} (${c.colLetter}欄)`;
+            opt.textContent = `${c.company} 隊 (${c.colLetter}欄)`;
             select.appendChild(opt);
           });
           if (companyColsList.length > 0) {
+            select.value = companyColsList[0].company;
             renderSheet(companyColsList[0].company);
           } else {
             statusBar.textContent = '⚠️ 已連線但搵唔到分隊編號，請檢查 Google Sheet 分頁名稱及欄位。';
@@ -676,6 +717,12 @@
     });
     document.getElementById('judgeInput').addEventListener('input', (e) => {
       document.getElementById('displayJudge').textContent = e.target.value || '\u00A0';
+    });
+    document.getElementById('remarksContent').addEventListener('input', (e) => {
+      const currentCompany = document.getElementById('companySelect').value;
+      if (currentCompany) {
+        commentCache[currentCompany] = e.target.textContent;
+      }
     });
 
     init();
