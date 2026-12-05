@@ -309,12 +309,6 @@
       font-weight: normal;
     }
 
-    .criteria-col {
-      width: 48px;
-      text-align: center;
-      line-height: 1.2;
-    }
-
     .score-col {
       width: 54px;
       text-align: center;
@@ -343,15 +337,6 @@
       text-align: left;
       padding-left: 8px;
       letter-spacing: 0.1px;
-    }
-
-    td.num-cell {
-      text-align: center;
-      font-family: "KaiTi", "DFKai-SB", "BiauKai", cursive, sans-serif;
-      font-size: 12pt;
-      font-weight: bold;
-      color: #0022cc;
-      padding: 0 2px;
     }
 
     td.tick-cell {
@@ -448,7 +433,7 @@
     <div class="top-header-card">
       <div>
         <div class="top-header-title">香港基督少年軍 總部步操比賽 2026-2027</div>
-        <div class="top-header-meta" id="lastUpdatedText">最後更新：載入中...（手動更新）</div>
+        <div class="top-header-meta" id="lastUpdatedText">技巧分紙(第一評判)</div>
       </div>
       <div class="top-actions">
         <a href="https://bbhk-drill-competition.github.io/2627/" class="btn-home">
@@ -526,10 +511,10 @@
                 <span class="main">Sequences of Performance</span>
                 <span class="sub">All marks range from 1 to 4 (1=Done, 4=Excellent)</span>
               </th>
-              <th class="criteria-col">齊<br>整</th>
-              <th class="criteria-col">完<br>美</th>
-              <th class="criteria-col">士<br>氣</th>
-              <th class="criteria-col">拍<br>子</th>
+              <th class="score-col">1<br>Done</th>
+              <th class="score-col">2<br>Passable</th>
+              <th class="score-col">3<br>Good</th>
+              <th class="score-col">4<br>Excellent</th>
             </tr>
           </thead>
           <tbody id="mainScoreTableBody"></tbody>
@@ -562,7 +547,7 @@
   <script>
     const FALLBACK_MAIN_ITEMS = [
       { type: 'section', code: '1', text: 'March on' },
-      { type: 'section', code: '2', text: 'Saluting and Turning at the halt', groupKeys: ['1.2a', '1.2b', '1.2c', '1.2d'] },
+      { type: 'section', code: '2', text: 'Saluting and Turning at the halt' },
       { type: 'item', code: '2a', text: 'SQUAD, ATTEN -- SHUN' },
       { type: 'item', code: '2b', text: 'FOR INSPECTION, OPEN ORDER -- MARCH' },
       { type: 'item', code: '2c', text: 'CLOSE ORDER -- MARCH' },
@@ -573,17 +558,17 @@
       { type: 'item', code: '2h', text: 'INCLINE TO THE LEFT, LEFT IN -- CLINE' },
       { type: 'item', code: '2i', text: 'TURN TO THE RIGHT, RIGHT -- TURN' },
       { type: 'item', code: '2j', text: 'SALUTE TO THE FRONT -- SALUTE' },
-      { type: 'section', code: '3', text: 'Stepping', groupKeys: ['1.3a', '1.3b', '1.3c', '1.3d'] },
+      { type: 'section', code: '3', text: 'Stepping' },
       { type: 'item', code: '3a', text: 'FIVE PACES STEP BACK -- MARCH' },
       { type: 'item', code: '3b', text: 'FIVE PACES RIGHT CLOSE -- MARCH' },
       { type: 'item', code: '3c', text: 'FIVE PACES STEP FORWARD -- MARCH' },
       { type: 'item', code: '3d', text: 'FIVE PACES LEFT CLOSE -- MARCH' },
-      { type: 'section', code: '4', text: 'Changing Direction (Halt to Move)', groupKeys: ['1.4a', '1.4b', '1.4c', '1.4d'] },
+      { type: 'section', code: '4', text: 'Changing Direction (Halt to Move)' },
       { type: 'item', code: '4a', text: 'BY THE LEFT, CHANGE DIRECTION LEFT, LEFT -- FORM' },
       { type: 'item', code: '4b', text: 'QUICK -- MARCH' },
       { type: 'item', code: '4c', text: 'FOR -- WARD, BY THE RIGHT' },
       { type: 'item', code: '4d', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
-      { type: 'section', code: '5', text: 'Turnings when marking time', groupKeys: ['1.5a', '1.5b', '1.5c', '1.5d'] },
+      { type: 'section', code: '5', text: 'Turnings when marking time' },
       { type: 'item', code: '5a', text: 'MARK -- TIME' },
       { type: 'item', code: '5b', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
       { type: 'item', code: '5c', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
@@ -591,10 +576,10 @@
       { type: 'item', code: '5e', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
       { type: 'item', code: '5f', text: 'FOR -- WARD' },
       { type: 'item', code: '5g', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
-      { type: 'section', code: '6', text: 'Changing Direction (Move to Halt)', groupKeys: ['1.6a', '1.6b', '1.6c', '1.6d'] },
+      { type: 'section', code: '6', text: 'Changing Direction (Move to Halt)' },
       { type: 'item', code: '6a', text: 'BY THE RIGHT, CHANGE DIRECTION RIGHT,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AT THE HALT, RIGHT -- FORM' },
       { type: 'item', code: '6b', text: 'DRESSING WITH FULL INTERVALS, RIGHT -- DRESS' },
-      { type: 'section', code: '7', text: 'Turning on the March', groupKeys: ['1.7a', '1.7b', '1.7c', '1.7d'] },
+      { type: 'section', code: '7', text: 'Turning on the March' },
       { type: 'item', code: '7a', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
       { type: 'item', code: '7b', text: 'BY THE LEFT, QUICK -- MARCH' },
       { type: 'item', code: '7c', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
@@ -622,10 +607,10 @@
       { type: 'item', code: '7y', text: 'BY THE LEFT, QUICK -- MARCH' },
       { type: 'item', code: '7z', text: 'SQUAD -- HALT' },
       { type: 'item', code: '7aa', text: 'TURN TO THE LEFT, LEFT -- TURN' },
-      { type: 'section', code: '8', text: 'Advance in Review Order (7 paces, halt on the 8th pace)', groupKeys: ['1.8a', '1.8b', '1.8c', '1.8d'] },
+      { type: 'section', code: '8', text: 'Advance in Review Order (7 paces, halt on the 8th pace)' },
       { type: 'item', code: '8a', text: 'SQUAD WILL ADVANCE IN REVIEW ORDER, BY THE CENTER,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;QUICK -- MARCH' },
       { type: 'item', code: '8b', text: 'GENERAL SALUTE -- SALUTE' },
-      { type: 'section', code: '9', text: 'March Past and March Off', groupKeys: ['1.9a', '1.9b', '1.9c', '1.9d'] },
+      { type: 'section', code: '9', text: 'March Past and March Off' },
       { type: 'item', code: '9a', text: 'SQUAD WILL MARCH PAST AND MARCH OFF IN LINE,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MOVE TO THE RIGHT, RIGHT -- TURN' },
       { type: 'item', code: '9b', text: 'BY THE LEFT, QUICK -- MARCH' },
       { type: 'item', code: '9c', text: 'CHANGE DIRECTION LEFT, LEFT --WHEEL' },
@@ -648,10 +633,10 @@
         tabScores: '第一評判技巧',
         tabSheetPreview: '第一評判技巧分紙',
         tabRef: 'Ref',
-        remarkRow: 41,
+        remarkRow: 66,
         subtitle: '2026-2027年度 步操比賽 (主席盃)',
         divisionTitle: '初級組技巧分紙(第一評判)',
-        defaultJudge: ''
+        defaultJudge: '彭可勝'
       },
       president_general: {
         key: 'president_general',
@@ -660,10 +645,10 @@
         tabScores: '第一評判技巧',
         tabSheetPreview: '第一評判技巧分紙',
         tabRef: 'Ref',
-        remarkRow: 45,
+        remarkRow: 75,
         subtitle: '2026-2027年度 步操比賽 (會長盃)',
         divisionTitle: '中級組技巧分紙(第一評判)',
-        defaultJudge: ''
+        defaultJudge: '莫禮明'
       }
     };
 
@@ -718,12 +703,13 @@
     }
 
     function updateLastUpdatedStamp() {
-      document.getElementById('lastUpdatedText').textContent = `最後更新：${formatNowHKT()}（手動更新）`;
+      document.getElementById('lastUpdatedText').textContent = `技巧分紙(第一評判)`;
     }
 
     function applyJudgeValue(judgeName) {
       const val = String(judgeName || '').trim();
-      document.getElementById('judgeInput').value = val;
+      const judgeInput = document.getElementById('judgeInput');
+      judgeInput.value = val;
       document.getElementById('displayJudge').textContent = val || '\u00A0';
     }
 
@@ -735,6 +721,7 @@
       document.getElementById('cupSubtitle').textContent = cfg.subtitle;
       document.getElementById('divisionTitle').textContent = cfg.divisionTitle;
       document.title = `香港基督少年軍 總部步操比賽 2026-2027 - ${cfg.label} 技巧分紙`;
+
       applyJudgeValue(cfg.defaultJudge);
     }
 
@@ -794,7 +781,6 @@
       const parsedMain = [];
       const parsedCmd = [];
       let mode = 'main';
-      let lastNpqKeys = null;
 
       for (const r of rows) {
         const c = r.c || [];
@@ -804,7 +790,7 @@
         const colD = cellVal(c[3]);
         const colE = cellVal(c[4]);
         const colF = cellVal(c[5]);
-        const npqVals = [cellVal(c[13]), cellVal(c[14]), cellVal(c[15]), cellVal(c[16])];
+        const colN = cellVal(c[13]);
 
         const combinedText = [colB, colC, colD, colE, colF].filter(Boolean).join(' ').trim();
         const combinedAll = [colA, colB, colC, colD, colE, colF].filter(Boolean).join(' ').trim();
@@ -818,7 +804,6 @@
 
         if (/Sequences of Performance/i.test(combinedAll) || /All marks range from 1 to 4/i.test(combinedAll)) {
           mode = 'main';
-          lastNpqKeys = null;
           continue;
         }
         if (/^Commander$/i.test(combinedText) || /Words of Command/i.test(combinedText)) {
@@ -843,7 +828,7 @@
           continue;
         }
 
-        if (/齊\s*整|完\s*美|士\s*氣|拍\s*子|^1\s*Done$/i.test(npqVals.join(' ')) || /1\s*Done/i.test(combinedAll)) {
+        if (/^1\s*Done$/i.test(colN) || /1\s*Done/i.test(combinedAll)) {
           continue;
         }
 
@@ -856,31 +841,34 @@
         }
 
         const isNumberSection = /^[1-9]$/.test(colA) && !colB && combinedText;
-        const isTextSection = !colA && !colB && combinedText;
+        const isTextSection = !colA && !colB && combinedText && !colN && !cellVal(c[14]) && !cellVal(c[15]) && !cellVal(c[16]);
 
-        if (isNumberSection || isTextSection) {
-          const secCode = isNumberSection ? colA : ((combinedText.match(/^(\d+)\b/) || [])[1] || '');
-          const hasKeys = npqVals.some(Boolean);
+        if (isNumberSection) {
           parsedMain.push({
             type: 'section',
-            code: secCode,
-            text: escapeHtml(combinedText),
-            groupKeys: hasKeys ? npqVals : null
+            code: colA,
+            text: escapeHtml(combinedText)
           });
-          lastNpqKeys = hasKeys ? npqVals : null;
+          continue;
+        }
+
+        if (isTextSection && /^(March on|Sizing|Dressing|Saluting|Stepping|Changing Direction|Turnings|Turning on the March|Advance in Review Order|March Past)/i.test(combinedText)) {
+          const secMatch = combinedText.match(/^(\d+)\b/);
+          parsedMain.push({
+            type: 'section',
+            code: secMatch ? secMatch[1] : '',
+            text: escapeHtml(combinedText)
+          });
           continue;
         }
 
         const itemCode = colB || colA;
         const cleanDesc = stripDuplicateCodePrefix(combinedText, itemCode);
         if (itemCode && cleanDesc) {
-          const rowGroupKeys = lastNpqKeys ? [...lastNpqKeys] : null;
-          lastNpqKeys = null;
           parsedMain.push({
             type: 'item',
             code: itemCode,
-            text: escapeHtml(cleanDesc),
-            groupKeys: rowGroupKeys
+            text: escapeHtml(cleanDesc)
           });
         }
       }
@@ -893,7 +881,6 @@
       };
     }
 
-    // 讀取 'Ref' 分頁：E/F 欄參賽人數，以及 D1 儲存格（row 0, col 3）第一評判
     function parseRef(gviz) {
       refHeadcountMap = {};
       refFirstJudge = '';
@@ -910,7 +897,7 @@
 
     function isCompanyHeaderValue(v) {
       if (!v) return false;
-      if (/^分數$|^比重後分數$|^項目$|^比重$|^主評判$|^第二評判$|^第一評判$/i.test(v)) return false;
+      if (/^分數$|^比重後分數$|^項目$|^比重$|^主評判$/i.test(v)) return false;
       return true;
     }
 
@@ -958,19 +945,17 @@
       rows.forEach(r => {
         const c = r.c || [];
         const k = cellVal(c[0]) || cellVal(c[1]);
-        if (!k || k === '評語' || k === '選擇評語' || k === '其他評語' || k === '項目') return;
+        if (!k || k === '評語' || k === '選擇評語' || k === '其他評語') return;
         companyColsList.forEach(comp => {
-          const raw = cellVal(c[comp.colIndex]);
-          if (raw !== '' && !isNaN(Number(raw))) {
-            sheetScoreData[comp.company][k] = Number(raw);
-          }
+          const num = Number(cellVal(c[comp.colIndex]));
+          if (!isNaN(num)) sheetScoreData[comp.company][k] = num;
         });
       });
     }
 
     async function loadTeamRemarkComment(companyId, colLetter, forceRefresh = false) {
       const cfg = getActiveConfig();
-      const remarkRow = cfg.remarkRow;
+      const remarkRow = cfg.remarkRow || 75;
       const cacheKey = `${cfg.key}::${companyId}::r${remarkRow}`;
       const remarksEl = document.getElementById('remarksContent');
       const statusBar = document.getElementById('statusBar');
@@ -1012,19 +997,11 @@
       }
     }
 
-    function formatDisplayNumber(val) {
-      if (val === '' || val === null || val === undefined) return '';
-      const num = Number(val);
-      if (!isNaN(num)) return String(num);
-      return String(val);
-    }
-
-    function buildTickCellsHtml(mark) {
+    function buildScoreCellsHtml(mark) {
       return [1, 2, 3, 4].map(n => `<td class="tick-cell">${mark === n ? '✔' : ''}</td>`).join('');
     }
 
     function renderSheet(companyId, forceRemarkRefresh = false) {
-      const cfg = getActiveConfig();
       document.getElementById('displayCompany').textContent = companyId && companyId !== '-' ? companyId : '\u00A0';
       const refCount = refHeadcountMap[companyId] || '';
       document.getElementById('headcountInput').value = refCount;
@@ -1034,55 +1011,21 @@
       const mainTbody = document.getElementById('mainScoreTableBody');
       mainTbody.innerHTML = '';
 
-      let pendingSectionKeys = null;
-      let i = 0;
-
-      while (i < currentMainItems.length) {
-        const row = currentMainItems[i];
+      currentMainItems.forEach(row => {
+        const tr = document.createElement('tr');
         if (row.type === 'section') {
-          if (Array.isArray(row.groupKeys) && row.groupKeys.some(Boolean)) {
-            pendingSectionKeys = row.groupKeys;
-          }
-          const tr = document.createElement('tr');
           tr.className = 'section-row';
           tr.innerHTML = `<td class="section-code">${row.code}</td><td class="item-desc">${row.text}</td><td></td><td></td><td></td><td></td>`;
-          mainTbody.appendChild(tr);
-          i++;
-          continue;
-        }
-
-        const groupItems = [];
-        while (i < currentMainItems.length && currentMainItems[i].type !== 'section') {
-          groupItems.push(currentMainItems[i]);
-          i++;
-        }
-
-        const spanCount = groupItems.length;
-        const activeKeys = pendingSectionKeys || groupItems[0]?.groupKeys || [];
-        pendingSectionKeys = null;
-
-        const fourScores = [0, 1, 2, 3].map(idx => {
-          const lookupKey = activeKeys[idx];
-          if (lookupKey && scores[lookupKey] !== undefined) {
-            return formatDisplayNumber(scores[lookupKey]);
-          }
-          return '';
-        });
-
-        groupItems.forEach((item, idx) => {
-          const tr = document.createElement('tr');
-          const mergedCellsHtml = idx === 0
-            ? fourScores.map(val => `<td class="num-cell" rowspan="${spanCount}">${val}</td>`).join('')
-            : '';
-
+        } else {
+          const mark = Number(scores[row.code]) || 0;
           tr.innerHTML = `
-            <td class="item-code">${item.code}</td>
-            <td class="item-desc">${item.text}</td>
-            ${mergedCellsHtml}
+            <td class="item-code">${row.code}</td>
+            <td class="item-desc">${row.text}</td>
+            ${buildScoreCellsHtml(mark)}
           `;
-          mainTbody.appendChild(tr);
-        });
-      }
+        }
+        mainTbody.appendChild(tr);
+      });
 
       const cmdTbody = document.getElementById('commanderScoreTableBody');
       cmdTbody.innerHTML = '';
@@ -1099,7 +1042,7 @@
         tr.innerHTML = `
           <td class="item-code"></td>
           <td class="item-desc">${item.text}</td>
-          ${buildTickCellsHtml(mark)}
+          ${buildScoreCellsHtml(mark)}
         `;
         cmdTbody.appendChild(tr);
       });
@@ -1207,7 +1150,7 @@
     document.getElementById('remarksContent').addEventListener('input', (e) => {
       const currentCompany = document.getElementById('companySelect').value;
       if (currentCompany) {
-        const remarkRow = getActiveConfig().remarkRow;
+        const remarkRow = getActiveConfig().remarkRow || 75;
         const cacheKey = `${activeCupKey}::${currentCompany}::r${remarkRow}`;
         commentCache[cacheKey] = e.target.textContent;
       }
