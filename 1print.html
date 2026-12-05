@@ -18,7 +18,6 @@
       padding: 20px;
     }
 
-    /* 網頁操作控制列（列印時自動隱藏） */
     .control-panel {
       max-width: 210mm;
       margin: 0 auto 20px auto;
@@ -75,7 +74,6 @@
       color: #666;
     }
 
-    /* A4 分紙主體 */
     .sheet-page {
       width: 210mm;
       min-height: 297mm;
@@ -85,7 +83,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    /* 標題區 */
     .header-title {
       text-align: center;
       line-height: 1.3;
@@ -104,7 +101,6 @@
       font-weight: bold;
     }
 
-    /* 分隊、人數、評判資訊列 */
     .meta-row {
       display: flex;
       justify-content: space-between;
@@ -145,7 +141,6 @@
       padding: 0 10px;
     }
 
-    /* 主評分表格 & Commander 評分表格 */
     table.score-table {
       width: 100%;
       border-collapse: collapse;
@@ -193,7 +188,6 @@
       line-height: 1.15;
     }
 
-    /* 大項分類列（灰色底） */
     tr.section-row td {
       background-color: #bfbfbf;
       font-weight: bold;
@@ -218,7 +212,6 @@
       letter-spacing: 0.1px;
     }
 
-    /* 藍色剔號 */
     td.tick-cell {
       text-align: center;
       font-family: "Segoe UI Symbol", "DejaVu Sans", Arial, sans-serif;
@@ -228,7 +221,6 @@
       padding: 0;
     }
 
-    /* 評語區 */
     .remarks-section {
       margin-top: 12px;
       display: flex;
@@ -253,9 +245,9 @@
       font-size: 12.5pt;
       line-height: 1.45;
       white-space: pre-wrap;
+      outline: none;
     }
 
-    /* 列印專用樣式 */
     @media print {
       @page {
         size: A4 portrait;
@@ -293,7 +285,6 @@
 </head>
 <body>
 
-  <!-- 網頁操作控制列（列印時自動隱藏） -->
   <div class="control-panel">
     <div class="control-group">
       <label for="companySelect">參賽分隊：</label>
@@ -317,7 +308,6 @@
     <div class="status-bar" id="statusBar">正在同步 Google Sheet...</div>
   </div>
 
-  <!-- A4 技巧分紙 -->
   <div class="sheet-page">
     <div class="header-title">
       <h1>香港基督少年軍</h1>
@@ -337,7 +327,6 @@
       </div>
     </div>
 
-    <!-- 主評分表 (1 至 9f) -->
     <table class="score-table">
       <thead>
         <tr>
@@ -354,7 +343,6 @@
       <tbody id="mainScoreTableBody"></tbody>
     </table>
 
-    <!-- Commander 評分表 (C1, C2, C3) -->
     <table class="score-table commander-table">
       <thead>
         <tr>
@@ -371,10 +359,9 @@
       <tbody id="commanderScoreTableBody"></tbody>
     </table>
 
-    <!-- 評語區 -->
     <div class="remarks-section">
       <div class="remarks-label">評語 ：</div>
-      <div class="remarks-content" id="remarksContent"></div>
+      <div class="remarks-content" id="remarksContent" contenteditable="true"></div>
     </div>
   </div>
 
@@ -468,15 +455,21 @@
     let refHeadcountMap = {};
     let companyColsList = [];
 
-    // 執行 Google Visualization Query（tq）
-    async function runGvizQuery(sheetName, tqSql) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tq=${encodeURIComponent(tqSql)}&tqx=out:json`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`無法查詢「${sheetName}」`);
-      const text = await res.text();
-      const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
-      if (!match) throw new Error(`查詢結果解析失敗`);
-      return JSON.parse(match[1]);
+    async function fetchGviz(sheetName) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}（分頁「${sheetName}」）`);
+        const text = await res.text();
+        const start = text.indexOf('{');
+        const end = text.lastIndexOf('}');
+        if (start === -1 || end === -1) throw new Error(`「${sheetName}」回傳非 JSON 格式（可能未公開檢視或需登入）`);
+        return JSON.parse(text.slice(start, end + 1));
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     function cellVal(cell) {
@@ -496,119 +489,94 @@
       return s;
     }
 
-    function letterToColIdx(letter) {
-      let idx = 0;
-      for (let i = 0; i < letter.length; i++) {
-        idx = idx * 26 + (letter.charCodeAt(i) - 64);
-      }
-      return idx - 1;
-    }
-
-    // 1. Query Ref 分頁（E 欄分隊，F 欄人數）
-    async function loadRefQuery() {
-      const gviz = await runGvizQuery(TAB_REF, "select E, F where E is not null");
+    function parseRef(gviz) {
       refHeadcountMap = {};
-      (gviz.table.rows || []).forEach(r => {
-        const comp = cellVal(r.c?.[0]);
-        const cnt = cellVal(r.c?.[1]);
+      (gviz?.table?.rows || []).forEach(r => {
+        const comp = cellVal(r.c?.[4]);
+        const cnt = cellVal(r.c?.[5]);
         if (comp && cnt) refHeadcountMap[comp] = cnt;
       });
     }
 
-    // 2. 用 Query 搵出分隊欄、分數資料，以及直接用 "選擇評語" / "其他評語" 查出 comment
-    async function loadScoresAndCommentsQuery() {
-      // 先查出整張表結構，搵出分隊編號對應欄字母（例如 M -> 162, O -> 220...）
-      const fullGviz = await runGvizQuery(TAB_SCORES, "select *");
-      const allRows = fullGviz.table.rows || [];
+    function isCompanyHeaderValue(v) {
+      if (!v) return false;
+      if (/^分數$|^比重後分數$|^項目$|^比重$|^主評判$/i.test(v)) return false;
+      return true;
+    }
+
+    function parseScores(gviz) {
+      const rows = gviz?.table?.rows || [];
       companyColsList = [];
 
-      // 從 cols label 搵分隊欄
-      (fullGviz.table.cols || []).forEach((col, idx) => {
+      // 1. 先從 cols label 搵分隊編號（支援純數字如 12, 89, 145, 162, 220，或組合如 40+74+97+171+242）
+      (gviz?.table?.cols || []).forEach((col, idx) => {
         if (idx >= 2 && col.label) {
-          const m = col.label.trim().match(/^(\d+[A-Za-z]?)$/);
-          if (m) {
-            companyColsList.push({
-              company: m[1],
-              colIndex: idx,
-              colLetter: colIdxToLetter(idx)
-            });
+          const lbl = col.label.trim();
+          if (isCompanyHeaderValue(lbl)) {
+            companyColsList.push({ company: lbl, colIndex: idx, colLetter: colIdxToLetter(idx) });
           }
         }
       });
 
-      // 若 cols label 無分隊編號，從資料列搵第一個分隊編號列（唔用寫死 row 號，搵第一個含分隊編號嘅列）
+      // 2. 若 cols label 無分隊編號，從資料列搵包含多個分隊編號嘅列
       if (companyColsList.length === 0) {
-        const teamHeaderRow = allRows.find(r =>
-          (r.c || []).slice(2).some(c => /^\d+[A-Za-z]?$/.test(cellVal(c)))
-        );
-        if (teamHeaderRow) {
-          (teamHeaderRow.c || []).forEach((c, idx) => {
+        for (const r of rows) {
+          const found = [];
+          (r.c || []).forEach((c, idx) => {
             const v = cellVal(c);
-            if (idx >= 2 && /^\d+[A-Za-z]?$/.test(v)) {
-              companyColsList.push({
-                company: v,
-                colIndex: idx,
-                colLetter: colIdxToLetter(idx)
-              });
+            if (idx >= 2 && isCompanyHeaderValue(v)) {
+              found.push({ company: v, colIndex: idx, colLetter: colIdxToLetter(idx) });
             }
           });
+          if (found.length >= 2) {
+            companyColsList.push(...found);
+            break;
+          }
         }
-      }
-
-      if (companyColsList.length === 0) {
-        throw new Error('搵唔到分隊編號');
       }
 
       sheetScoreData = {};
       remarksByCompany = {};
       companyColsList.forEach(c => {
         sheetScoreData[c.company] = {};
-        remarksByCompany[c.company] = { selected: '', other: '', colLetter: c.colLetter };
+        remarksByCompany[c.company] = { comment: '', colLetter: c.colLetter };
       });
 
-      // 直接用 Query 條件篩選包含「選擇評語」或「其他評語」嘅資料
-      const commentGviz = await runGvizQuery(
-        TAB_SCORES,
-        "select * where A contains '選擇評語' or A contains '其他評語'"
-      );
+      // 直接搵出 A 欄為「評語」嗰一列並按各分隊欄取出評語
+      let remarkRowCells = null;
+      for (const r of rows) {
+        const c = r.c || [];
+        const aVal = cellVal(c[0]);
+        if (aVal === '評語') {
+          remarkRowCells = c;
+          break;
+        }
+      }
 
-      (commentGviz.table.rows || []).forEach(r => {
-        const label = cellVal(r.c?.[0]);
-        const isSelected = label.includes('選擇評語');
-        const isOther = label.includes('其他評語');
-
+      if (remarkRowCells) {
         companyColsList.forEach(comp => {
-          const txt = cellVal(r.c?.[comp.colIndex]);
-          if (!txt) return;
-          if (isSelected) remarksByCompany[comp.company].selected = txt;
-          if (isOther) remarksByCompany[comp.company].other = txt;
+          remarksByCompany[comp.company].comment = cellVal(remarkRowCells[comp.colIndex]);
         });
-      });
+      }
 
-      // 讀取分數資料（排除包含選擇評語/其他評語嘅列）
-      allRows.forEach(r => {
+      rows.forEach(r => {
         const c = r.c || [];
         const k = cellVal(c[0]) || cellVal(c[1]);
-        if (!k || k.includes('選擇評語') || k.includes('其他評語')) return;
-
+        if (!k || k === '評語' || k === '選擇評語' || k === '其他評語') return;
         companyColsList.forEach(comp => {
           const num = Number(cellVal(c[comp.colIndex]));
-          if (!isNaN(num)) {
-            sheetScoreData[comp.company][k] = num;
-          }
+          if (!isNaN(num)) sheetScoreData[comp.company][k] = num;
         });
       });
     }
 
     function renderSheet(companyId) {
       document.getElementById('displayCompany').textContent = companyId;
-
       const refCount = refHeadcountMap[companyId] || '';
       document.getElementById('headcountInput').value = refCount;
       document.getElementById('displayHeadcount').textContent = refCount || '\u00A0';
 
       const scores = sheetScoreData[companyId] || {};
-
       const mainTbody = document.getElementById('mainScoreTableBody');
       mainTbody.innerHTML = '';
 
@@ -616,11 +584,7 @@
         const tr = document.createElement('tr');
         if (row.type === 'section') {
           tr.className = 'section-row';
-          tr.innerHTML = `
-            <td class="section-code">${row.code}</td>
-            <td class="item-desc">${row.text}</td>
-            <td></td><td></td><td></td><td></td>
-          `;
+          tr.innerHTML = `<td class="section-code">${row.code}</td><td class="item-desc">${row.text}</td><td></td><td></td><td></td><td></td>`;
         } else {
           const mark = Number(scores[row.code]) || 0;
           tr.innerHTML = `
@@ -658,35 +622,50 @@
         cmdTbody.appendChild(tr);
       });
 
-      const rObj = remarksByCompany[companyId] || { selected: '', other: '', colLetter: '?' };
-      const lines = [];
-      if (rObj.selected) lines.push(rObj.selected);
-      if (rObj.other) lines.push(rObj.other);
-      document.getElementById('remarksContent').textContent = lines.join('\n');
+      const rObj = remarksByCompany[companyId] || { comment: '', colLetter: '?' };
+      document.getElementById('remarksContent').textContent = rObj.comment || '';
 
       const statusBar = document.getElementById('statusBar');
-      statusBar.textContent = `✅ 分隊 ${companyId}（${rObj.colLetter}欄）｜ 選擇評語：${rObj.selected ? '有' : '無'} ｜ 其他評語：${rObj.other ? '有' : '無'}`;
+      statusBar.textContent = `✅ 分隊 ${companyId}（${rObj.colLetter}欄）｜ 評語：${rObj.comment ? '已讀取' : '空白（亦可直接點擊評語線輸入）'}`;
       statusBar.style.color = '#1e7e34';
     }
 
-    async function initApp() {
+    async function init() {
       const statusBar = document.getElementById('statusBar');
+      renderSheet('-');
       try {
-        await Promise.allSettled([loadRefQuery(), loadScoresAndCommentsQuery()]);
-        if (companyColsList.length === 0) throw new Error('未能載入分隊資料');
+        const [scoresGviz, refGviz] = await Promise.allSettled([
+          fetchGviz(TAB_SCORES),
+          fetchGviz(TAB_REF)
+        ]);
 
-        const select = document.getElementById('companySelect');
-        select.innerHTML = '';
-        companyColsList.forEach(c => {
-          const opt = document.createElement('option');
-          opt.value = c.company;
-          opt.textContent = `${c.company} 隊 (${c.colLetter}欄)`;
-          select.appendChild(opt);
-        });
+        if (refGviz.status === 'fulfilled') {
+          parseRef(refGviz.value);
+        }
 
-        renderSheet(companyColsList[0].company);
+        if (scoresGviz.status === 'fulfilled') {
+          parseScores(scoresGviz.value);
+          const select = document.getElementById('companySelect');
+          select.innerHTML = '';
+          companyColsList.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.company;
+            opt.textContent = `${c.company} (${c.colLetter}欄)`;
+            select.appendChild(opt);
+          });
+          if (companyColsList.length > 0) {
+            renderSheet(companyColsList[0].company);
+          } else {
+            statusBar.textContent = '⚠️ 已連線但搵唔到分隊編號，請檢查 Google Sheet 分頁名稱及欄位。';
+            statusBar.style.color = '#d93025';
+          }
+        } else {
+          const reason = scoresGviz.reason?.message || '未知錯誤';
+          statusBar.textContent = `⚠️ 讀取「${TAB_SCORES}」失敗：${reason}（請確認試算表已設為「知道連結的任何人均可檢視」）`;
+          statusBar.style.color = '#d93025';
+        }
       } catch (err) {
-        statusBar.textContent = `⚠️ ${err.message}（請確認 Google Sheet 已開啟「知道連結的任何人均可檢視」）`;
+        statusBar.textContent = `⚠️ 同步失敗：${err.message || err}`;
         statusBar.style.color = '#d93025';
       }
     }
@@ -699,7 +678,7 @@
       document.getElementById('displayJudge').textContent = e.target.value || '\u00A0';
     });
 
-    initApp();
+    init();
   </script>
 </body>
 </html>
