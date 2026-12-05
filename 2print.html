@@ -51,6 +51,13 @@
       margin-top: 3px;
     }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .btn-home {
       background-color: #1d4ed8;
       color: #ffffff;
@@ -74,6 +81,31 @@
     }
 
     .btn-home:active {
+      transform: scale(0.98);
+    }
+
+    .btn-judge1 {
+      background-color: #ffffff;
+      color: #1d4ed8;
+      border: 2px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-judge1:hover {
+      background-color: #eff6ff;
+    }
+
+    .btn-judge1:active {
       transform: scale(0.98);
     }
 
@@ -416,12 +448,18 @@
     <div class="top-header-card">
       <div>
         <div class="top-header-title">香港基督少年軍 總部步操比賽 2026-2027</div>
-        <div class="top-header-meta" id="lastUpdatedText">技巧分紙(第二評判)</div>
+        <div class="top-header-meta" id="lastUpdatedText">最後更新：載入中...（手動更新）</div>
       </div>
-      <a href="https://bbhk-drill-competition.github.io/2627/" class="btn-home">
-        <span>🏠</span>
-        <span>回到首頁</span>
-      </a>
+      <div class="top-actions">
+        <a href="https://bbhk-drill-competition.github.io/2627/" class="btn-home">
+          <span>🏠</span>
+          <span>回到首頁</span>
+        </a>
+        <a href="https://bbhk-drill-competition.github.io/2627/1print" class="btn-judge1">
+          <span>📄</span>
+          <span>第一評判</span>
+        </a>
+      </div>
     </div>
 
     <!-- 兩個盃賽按鈕：主席盃 / 會長盃 -->
@@ -680,7 +718,7 @@
     }
 
     function updateLastUpdatedStamp() {
-      document.getElementById('lastUpdatedText').textContent = `技巧分紙(第二評判)`;
+      document.getElementById('lastUpdatedText').textContent = `最後更新：${formatNowHKT()}（手動更新）`;
     }
 
     function applyJudgeValue(judgeName) {
@@ -1012,7 +1050,6 @@
           continue;
         }
 
-        // 以圖一為準：主席盃 8 與 9 區段各自有深灰色 section 列，其下 8a–8b 與 9a–9f 合併為同一大格跨列顯示 4 個分數
         const groupItems = [];
         const isPresidentMerge8And9 = (cfg.key === 'president' && String(row.code || '').startsWith('8'));
 
@@ -1071,7 +1108,6 @@
         });
       }
 
-      // Commander 區塊與第一評判相同：1~4 欄以 ✔ 顯示
       const cmdTbody = document.getElementById('commanderScoreTableBody');
       cmdTbody.innerHTML = '';
 
