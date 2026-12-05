@@ -634,6 +634,7 @@
     let currentCommanderItems = FALLBACK_COMMANDER_ITEMS;
     let sheetScoreData = {};
     let refHeadcountMap = {};
+    let refSecondJudge = '';
     let companyColsList = [];
     let companyColLetterMap = {};
     const commentCache = {};
@@ -682,6 +683,12 @@
       document.getElementById('lastUpdatedText').textContent = `技巧分紙(第二評判)`;
     }
 
+    function applyJudgeValue(judgeName) {
+      const val = String(judgeName || '').trim();
+      document.getElementById('judgeInput').value = val;
+      document.getElementById('displayJudge').textContent = val || '\u00A0';
+    }
+
     function updateCupButtonsUI() {
       document.getElementById('tabPresidentCup').classList.toggle('active', activeCupKey === 'president');
       document.getElementById('tabPresidentGeneralCup').classList.toggle('active', activeCupKey === 'president_general');
@@ -690,10 +697,7 @@
       document.getElementById('cupSubtitle').textContent = cfg.subtitle;
       document.getElementById('divisionTitle').textContent = cfg.divisionTitle;
       document.title = `香港基督少年軍 總部步操比賽 2026-2027 - ${cfg.label} 技巧分紙`;
-
-      const judgeInput = document.getElementById('judgeInput');
-      judgeInput.value = cfg.defaultJudge;
-      document.getElementById('displayJudge').textContent = cfg.defaultJudge || '\u00A0';
+      applyJudgeValue(cfg.defaultJudge);
     }
 
     async function fetchGviz(sheetId, sheetName) {
@@ -745,7 +749,6 @@
       return s;
     }
 
-    // 依 formula =xlookup(N8,'第二評判技巧'!$A:$A,...) 讀取每組項目前一行 N/O/P/Q（索引 13..16）嘅 key
     function parsePreviewSheetItems(gviz) {
       const rows = gviz?.table?.rows || [];
       if (rows.length === 0) return null;
@@ -763,7 +766,6 @@
         const colD = cellVal(c[3]);
         const colE = cellVal(c[4]);
         const colF = cellVal(c[5]);
-        // Column N=13, O=14, P=15, Q=16
         const npqVals = [cellVal(c[13]), cellVal(c[14]), cellVal(c[15]), cellVal(c[16])];
 
         const combinedText = [colB, colC, colD, colE, colF].filter(Boolean).join(' ').trim();
@@ -855,7 +857,12 @@
 
     function parseRef(gviz) {
       refHeadcountMap = {};
-      (gviz?.table?.rows || []).forEach(r => {
+      refSecondJudge = '';
+      const rows = gviz?.table?.rows || [];
+      if (rows[0]?.c?.[3]) {
+        refSecondJudge = cellVal(rows[0].c[3]);
+      }
+      rows.forEach(r => {
         const comp = cellVal(r.c?.[4]);
         const cnt = cellVal(r.c?.[5]);
         if (comp && cnt) refHeadcountMap[comp] = cnt;
@@ -978,6 +985,7 @@
     }
 
     function renderSheet(companyId, forceRemarkRefresh = false) {
+      const cfg = getActiveConfig();
       document.getElementById('displayCompany').textContent = companyId && companyId !== '-' ? companyId : '\u00A0';
       const refCount = refHeadcountMap[companyId] || '';
       document.getElementById('headcountInput').value = refCount;
@@ -1004,10 +1012,36 @@
           continue;
         }
 
+        // 以圖一為準：主席盃 8 與 9 區段各自有深灰色 section 列，其下 8a–8b 與 9a–9f 合併為同一大格跨列顯示 4 個分數
         const groupItems = [];
-        while (i < currentMainItems.length && currentMainItems[i].type !== 'section') {
-          groupItems.push(currentMainItems[i]);
-          i++;
+        const isPresidentMerge8And9 = (cfg.key === 'president' && String(row.code || '').startsWith('8'));
+
+        if (isPresidentMerge8And9) {
+          while (i < currentMainItems.length) {
+            const cur = currentMainItems[i];
+            if (cur.type === 'section') {
+              const secCode = String(cur.code || '').trim();
+              if (secCode === '8' || secCode === '9') {
+                if (!pendingSectionKeys && Array.isArray(cur.groupKeys) && cur.groupKeys.some(Boolean)) {
+                  pendingSectionKeys = cur.groupKeys;
+                }
+                const secTr = document.createElement('tr');
+                secTr.className = 'section-row';
+                secTr.innerHTML = `<td class="section-code">${cur.code}</td><td class="item-desc">${cur.text}</td><td></td><td></td><td></td><td></td>`;
+                mainTbody.appendChild(secTr);
+                i++;
+                continue;
+              }
+              break;
+            }
+            groupItems.push(cur);
+            i++;
+          }
+        } else {
+          while (i < currentMainItems.length && currentMainItems[i].type !== 'section') {
+            groupItems.push(currentMainItems[i]);
+            i++;
+          }
         }
 
         const spanCount = groupItems.length;
@@ -1075,6 +1109,7 @@
       currentCommanderItems = FALLBACK_COMMANDER_ITEMS;
       sheetScoreData = {};
       refHeadcountMap = {};
+      refSecondJudge = '';
       companyColsList = [];
       companyColLetterMap = {};
       if (!preserveCompany) {
@@ -1086,10 +1121,11 @@
       statusBar.style.color = '#6b7280';
 
       try {
-        const [previewGviz, scoresGviz, refGviz] = await Promise.allSettled([
+        const [previewGviz, scoresGviz, refGviz, d2Judge] = await Promise.allSettled([
           fetchGviz(cfg.sheetId, cfg.tabSheetPreview),
           fetchGviz(cfg.sheetId, cfg.tabScores),
-          fetchGviz(cfg.sheetId, cfg.tabRef)
+          fetchGviz(cfg.sheetId, cfg.tabRef),
+          fetchSingleCellGviz(cfg.sheetId, cfg.tabRef, 'D2')
         ]);
 
         if (previewGviz.status === 'fulfilled') {
@@ -1103,6 +1139,12 @@
         if (refGviz.status === 'fulfilled') {
           parseRef(refGviz.value);
         }
+
+        const resolvedJudge =
+          (d2Judge.status === 'fulfilled' && d2Judge.value)
+            ? d2Judge.value
+            : (refSecondJudge || cfg.defaultJudge);
+        applyJudgeValue(resolvedJudge);
 
         if (scoresGviz.status === 'fulfilled') {
           parseScores(scoresGviz.value);
