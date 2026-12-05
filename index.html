@@ -5,17 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>步操比賽 2026-27 總表</title>
   <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #eff6ff;
-      --accent: #059669;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #1e293b;
-      --muted: #64748b;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -24,240 +13,327 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: #ffffff;
+      color: #111827;
       padding: 20px;
-      line-height: 1.5;
+      line-height: 1.4;
     }
 
-    .container {
-      max-width: 1200px;
+    .page-wrap {
+      max-width: 1400px;
       margin: 0 auto;
     }
 
-    header {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      background: var(--card);
-      padding: 18px 24px;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
     }
 
-    h1 {
-      font-size: 1.4rem;
-      color: var(--primary);
-    }
-
-    .status {
+    .topbar-status {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #6b7280;
     }
 
-    button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: background 0.2s;
-    }
-
-    button:hover {
+    .refresh-btn {
       background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
-    .table-wrapper {
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    .refresh-btn:hover {
+      background: #1e40af;
+    }
+
+    .section-block {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-bottom: 6px;
+      color: #000000;
+    }
+
+    .table-scroll {
       overflow-x: auto;
-      padding: 16px;
     }
 
     table {
-      width: 100%;
       border-collapse: collapse;
-      min-width: 650px;
-      font-size: 0.95rem;
+      width: auto;
+      font-size: 0.92rem;
+      background: #ffffff;
     }
 
     th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      padding: 5px 14px;
       text-align: center;
       white-space: nowrap;
+      min-width: 68px;
     }
 
-    td:first-child, th:first-child {
+    /* 第一欄：項目名稱 */
+    td.label-col, th.label-col {
       text-align: left;
-      font-weight: 600;
-      background-color: #f1f5f9;
+      min-width: 120px;
       position: sticky;
       left: 0;
-      z-index: 1;
-    }
-
-    tr.section-header td {
-      background-color: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.05rem;
-      text-align: left;
+      z-index: 2;
+      background-color: #ffffff;
     }
 
     tr.company-row td {
-      background-color: var(--primary-light);
-      color: var(--primary);
+      font-weight: 500;
+      background-color: #ffffff;
+    }
+
+    tr.company-row td.label-col {
+      text-align: left;
+      font-weight: 500;
+    }
+
+    /* 制服 / 技巧 藍色字樣 */
+    tr.group-row td.label-col {
+      color: #1a56db;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 500;
+      background-color: #ffffff;
+    }
+
+    tr.group-row td {
+      background-color: #ffffff;
+    }
+
+    /* 子項目（前排/中排/後排、主評判等）預設淡紅底 */
+    tr.sub-row td.label-col {
+      text-align: right;
+      padding-right: 12px;
+      background-color: #e6b8af;
+      color: #111827;
+    }
+
+    tr.sub-row td.unchecked-cell {
+      background-color: #e6b8af;
+    }
+
+    /* 已剔選：綠色底 + 粗體剔號 */
+    td.checked-cell {
+      background-color: #b7e1cd !important;
+      color: #000000;
       font-weight: 700;
     }
 
-    tr.category-row td:first-child {
-      background-color: #e2e8f0;
-      color: #0f172a;
+    /* 整隊完成時 Company 格亦標示綠底 */
+    td.company-done {
+      background-color: #b7e1cd !important;
+      font-weight: 700;
     }
 
-    td.checked {
-      color: var(--accent);
-      font-weight: bold;
-      font-size: 1.15rem;
-      background-color: #ecfdf5;
-    }
-
-    tr.spacer-row td {
-      height: 16px;
-      background-color: #f8fafc;
+    tr.gap-row td {
       border-left: none;
       border-right: none;
+      background-color: #ffffff;
+      height: 14px;
+      padding: 0;
     }
 
     .error-box {
       background: #fef2f2;
       color: #b91c1c;
       border: 1px solid #fecaca;
-      padding: 16px;
-      border-radius: 8px;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>步操比賽 2026-27 總表</h1>
-        <div class="status" id="lastUpdated">載入中...</div>
-      </div>
-      <button onclick="loadSheetData()">🔄 立即更新</button>
-    </header>
-
-    <div class="table-wrapper" id="content">
-      <p style="text-align:center; padding: 30px; color: #64748b;">正在從 Google Sheets 讀取總表資料...</p>
+  <div class="page-wrap">
+    <div class="topbar">
+      <div class="topbar-status" id="statusText">正在讀取 Google Sheet...</div>
+      <button class="refresh-btn" onclick="loadData()">立即更新</button>
     </div>
+    <div id="app"></div>
   </div>
 
   <script>
     const SHEET_ID = '1JZNkNvQJF2OKi54t8cyQPOrun66gymtE-W4VCTcs7rY';
     const SHEET_NAME = 'Sheet1';
 
-    async function loadSheetData() {
-      const contentDiv = document.getElementById('content');
-      const statusDiv = document.getElementById('lastUpdated');
-      statusDiv.textContent = '更新中...';
+    async function loadData() {
+      const app = document.getElementById('app');
+      const status = document.getElementById('statusText');
+      status.textContent = '更新中...';
 
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
       try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('無法連線至 Google Sheets');
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('無法連線至 Google Sheets');
+        const txt = await res.text();
+        const json = JSON.parse(txt.substring(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
 
-        const text = await response.text();
-        const jsonString = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
-        const data = JSON.parse(jsonString);
+        const grid = (json.table.rows || []).map(r =>
+          (r.c || []).map(c => (c && c.f != null ? String(c.f) : (c && c.v != null ? String(c.v) : '')).trim())
+        );
 
-        renderTable(data.table);
-
-        const now = new Date();
-        statusDiv.textContent = `最後更新時間：${now.toLocaleTimeString('zh-HK')}（每 30 秒自動刷新）`;
-      } catch (error) {
-        console.error(error);
-        contentDiv.innerHTML = `
+        renderSections(grid);
+        status.textContent = `最後更新：${new Date().toLocaleTimeString('zh-HK')}（每 30 秒自動更新）`;
+      } catch (err) {
+        console.error(err);
+        app.innerHTML = `
           <div class="error-box">
-            <strong>讀取失敗：</strong> 請確認 Google Sheet 已將權限設為「知道連結的任何人均可檢視」。<br/>
-            <small>詳細錯誤：${error.message}</small>
+            <strong>讀取失敗：</strong>請確認 Google Sheet 已設為「知道連結的任何人均可檢視」。<br/>
+            <small>${escapeHtml(err.message)}</small>
           </div>
         `;
-        statusDiv.textContent = '讀取失敗';
+        status.textContent = '讀取失敗';
       }
     }
 
-    function renderTable(tableData) {
-      const contentDiv = document.getElementById('content');
-      const rows = tableData.rows || [];
-      const cols = tableData.cols || [];
+    // 找出每個組別區塊（例如「會長盃（中級組）」、「主席盃（初級組）」）
+    function extractSections(grid) {
+      const sections = [];
+      for (let r = 0; r < grid.length; r++) {
+        const title = grid[r][0] || '';
+        if (title.includes('會長盃') || title.includes('主席盃')) {
+          // 往下搵到下一個組別或表尾
+          let endRow = grid.length;
+          for (let next = r + 1; next < grid.length; next++) {
+            const nextTitle = grid[next][0] || '';
+            if (nextTitle.includes('會長盃') || nextTitle.includes('主席盃')) {
+              endRow = next;
+              break;
+            }
+          }
+          sections.push({ title, rows: grid.slice(r + 1, endRow) });
+        }
+      }
+      return sections;
+    }
 
-      if (rows.length === 0) {
-        contentDiv.innerHTML = '<p style="text-align:center; padding:20px;">總表暫無資料。</p>';
+    function normalizeLabel(raw) {
+      if (raw === '制服分紙') return '制服';
+      if (raw === '技巧分紙') return '技巧';
+      return raw;
+    }
+
+    function isChecked(val) {
+      return val === '✔' || val === '✓' || val.toUpperCase() === 'TRUE';
+    }
+
+    function renderSections(grid) {
+      const app = document.getElementById('app');
+      const sections = extractSections(grid);
+
+      if (sections.length === 0) {
+        app.innerHTML = '<div class="error-box">搵唔到「會長盃」或「主席盃」區塊，請檢查工作表內容。</div>';
         return;
       }
 
-      let html = '<table><tbody>';
+      let html = '';
 
-      rows.forEach(row => {
-        const cells = row.c || [];
-        const values = cells.map(cell => (cell && cell.f != null) ? String(cell.f) : (cell && cell.v != null ? String(cell.v) : ''));
-
-        if (values.every(v => v.trim() === '')) {
-          html += `<tr class="spacer-row"><td colspan="${cols.length}"></td></tr>`;
-          return;
-        }
-
-        const firstCell = (values[0] || '').trim();
-        let rowClass = '';
-
-        if (firstCell.includes('會長盃') || firstCell.includes('主席盃')) {
-          rowClass = 'section-header';
-        } else if (firstCell === 'Company') {
-          rowClass = 'company-row';
-        } else if (firstCell === '制服分紙' || firstCell === '技巧分紙') {
-          rowClass = 'category-row';
-        }
-
-        html += `<tr class="${rowClass}">`;
-
-        if (rowClass === 'section-header') {
-          html += `<td colspan="${cols.length}">${escapeHtml(firstCell)}</td>`;
-        } else {
-          for (let i = 0; i < cols.length; i++) {
-            const val = (values[i] || '').trim();
-            const isChecked = val === '✔' || val === '✓' || val.toUpperCase() === 'TRUE';
-            html += `<td class="${isChecked ? 'checked' : ''}">${escapeHtml(val)}</td>`;
+      sections.forEach(sec => {
+        // 搵出 Company 列，決定呢個組別有幾多個有效 column
+        const companyRow = sec.rows.find(row => row[0] === 'Company') || [];
+        let maxColIndex = 0;
+        sec.rows.forEach(row => {
+          for (let c = 1; c < row.length; c++) {
+            if (row[c] !== '') {
+              if (c > maxColIndex) maxColIndex = c;
+            }
           }
-        }
+        });
 
-        html += '</tr>';
+        // 過濾出實際有內容嘅 row（保留有效結構，剔除多餘尾端全空列）
+        const activeRows = sec.rows.filter((row, idx) => {
+          const label = row[0] || '';
+          const hasAnyCell = row.slice(1, maxColIndex + 1).some(v => v !== '');
+          // 保留有 label 或有剔號/資料嘅列，以及中間分隔空列
+          if (label !== '' || hasAnyCell) return true;
+          const hasNextContent = sec.rows.slice(idx + 1).some(r => (r[0] || '') !== '' || r.slice(1, maxColIndex + 1).some(v => v !== ''));
+          return hasNextContent;
+        });
+
+        // 找出所有子項目列，用嚟判斷邊一隊已經全部剔齊
+        const subRows = activeRows.filter(r => ['前排', '中排', '後排', '主評判', '第二評判', '嘉賓評判'].includes(r[0]));
+
+        html += `<section class="section-block">`;
+        html += `<div class="section-title">${escapeHtml(sec.title)}</div>`;
+        html += `<div class="table-scroll"><table><tbody>`;
+
+        activeRows.forEach(row => {
+          const rawLabel = row[0] || '';
+          const label = normalizeLabel(rawLabel);
+
+          // 整列全空 -> 分隔列
+          const sliceVals = row.slice(1, maxColIndex + 1);
+          if (label === '' && sliceVals.every(v => v === '')) {
+            html += `<tr class="gap-row"><td colspan="${maxColIndex + 1}"></td></tr>`;
+            return;
+          }
+
+          const isCompanyRow = rawLabel === 'Company';
+          const isGroupRow = rawLabel === '制服分紙' || rawLabel === '技巧分紙' || label === '制服' || label === '技巧';
+          const isSubRow = ['前排', '中排', '後排', '主評判', '第二評判', '嘉賓評判'].includes(rawLabel);
+
+          let trClass = '';
+          if (isCompanyRow) trClass = 'company-row';
+          else if (isGroupRow) trClass = 'group-row';
+          else if (isSubRow) trClass = 'sub-row';
+
+          html += `<tr class="${trClass}">`;
+          html += `<td class="label-col">${escapeHtml(label)}</td>`;
+
+          for (let c = 1; c <= maxColIndex; c++) {
+            const val = row[c] || '';
+            const checked = isChecked(val);
+
+            if (isCompanyRow) {
+              // 若該 column 喺所有子項目列都係已剔選，Company 格加綠底
+              const allDone = subRows.length > 0 && subRows.every(sr => isChecked(sr[c] || ''));
+              html += `<td class="${allDone ? 'company-done' : ''}">${escapeHtml(val)}</td>`;
+            } else if (isSubRow) {
+              html += `<td class="${checked ? 'checked-cell' : 'unchecked-cell'}">${checked ? '✔' : escapeHtml(val)}</td>`;
+            } else {
+              html += `<td class="${checked ? 'checked-cell' : ''}">${checked ? '✔' : escapeHtml(val)}</td>`;
+            }
+          }
+
+          html += `</tr>`;
+        });
+
+        html += `</tbody></table></div></section>`;
       });
 
-      html += '</tbody></table>';
-      contentDiv.innerHTML = html;
+      app.innerHTML = html;
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    loadSheetData();
-    setInterval(loadSheetData, 30000);
+    loadData();
+    setInterval(loadData, 30000);
   </script>
 </body>
 </html>
