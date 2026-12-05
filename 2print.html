@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>香港基督少年軍 總部步操比賽 2026-2027 - 第二評判技巧分紙</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background-color: #f3f5f8;
+      color: #111827;
+      padding: 20px;
+      line-height: 1.45;
+    }
+
+    .app-container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* 頂部標題卡 */
+    .top-header-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .top-header-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1e3a8a;
+      letter-spacing: 0.3px;
+    }
+
+    .top-header-meta {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 3px;
+    }
+
+    .btn-home {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-home:hover {
+      background-color: #1e40af;
+    }
+
+    .btn-home:active {
+      transform: scale(0.98);
+    }
+
+    /* 盃賽切換按鈕列（兩個 button：主席盃 / 會長盃） */
+    .nav-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab-btn:hover {
+      border-color: #60a5fa;
+      background-color: #f8fafc;
+    }
+
+    .nav-tab-btn.active {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    /* 主內容卡片 */
+    .content-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e5e7eb;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .field-group select,
+    .field-group input {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      background-color: #ffffff;
+      color: #111827;
+    }
+
+    .btn-print-ui {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-print-ui:hover {
+      background-color: #1e293b;
+    }
+
+    .status-text {
+      font-size: 12.5px;
+      color: #6b7280;
+      width: 100%;
+    }
+
+    /* 分紙列印版面 */
+    .sheet-wrapper {
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", "PMingLiU", "MingLiU", "Noto Serif TC", serif;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 6mm 8mm;
+    }
+
+    .header-title {
+      text-align: center;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .header-title h1 {
+      font-size: 15pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .header-title h2,
+    .header-title h3 {
+      font-size: 13pt;
+      font-weight: bold;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 8px;
+      font-size: 11.5pt;
+      font-weight: bold;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .underline-field {
+      display: inline-block;
+      border-bottom: 1.5px solid #000;
+      min-width: 105px;
+      text-align: center;
+      margin-left: 6px;
+      color: #0022cc;
+      font-family: "KaiTi", "DFKai-SB", "BiauKai", cursive, sans-serif;
+      font-size: 13pt;
+      line-height: 1.1;
+      padding: 0 10px;
+    }
+
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid #000;
+      font-size: 9.2pt;
+    }
+
+    table.commander-table {
+      margin-top: 8px;
+    }
+
+    table.score-table th,
+    table.score-table td {
+      border: 1px solid #000;
+      padding: 1.5px 6px;
+      vertical-align: middle;
+      line-height: 1.2;
+    }
+
+    table.score-table thead th {
+      font-weight: bold;
+      text-align: center;
+      padding: 3px 6px;
+      border-bottom: 1.5px solid #000;
+    }
+
+    .th-title {
+      text-align: left !important;
+      padding-left: 8px !important;
+    }
+
+    .th-title span.main {
+      font-size: 10.5pt;
+      margin-right: 18px;
+    }
+
+    .th-title span.sub {
+      font-size: 9.5pt;
+      font-weight: normal;
+    }
+
+    .criteria-col {
+      width: 48px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .score-col {
+      width: 54px;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    tr.section-row td {
+      background-color: #bfbfbf;
+      font-weight: bold;
+      font-size: 9.8pt;
+      padding: 2px 6px;
+    }
+
+    td.item-code {
+      width: 44px;
+      text-align: right;
+      padding-right: 10px;
+    }
+
+    td.section-code {
+      width: 44px;
+      text-align: center;
+    }
+
+    td.item-desc {
+      text-align: left;
+      padding-left: 8px;
+      letter-spacing: 0.1px;
+    }
+
+    td.num-cell {
+      text-align: center;
+      font-family: "KaiTi", "DFKai-SB", "BiauKai", cursive, sans-serif;
+      font-size: 12pt;
+      font-weight: bold;
+      color: #0022cc;
+      padding: 0 2px;
+    }
+
+    td.tick-cell {
+      text-align: center;
+      font-family: "Segoe UI Symbol", "DejaVu Sans", Arial, sans-serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      color: #0033ff;
+      padding: 0;
+    }
+
+    .remarks-section {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      font-size: 11.5pt;
+    }
+
+    .remarks-label {
+      font-weight: bold;
+      white-space: nowrap;
+      padding-top: 4px;
+      margin-right: 8px;
+    }
+
+    .remarks-content {
+      flex: 1;
+      border-bottom: 1.5px solid #000;
+      min-height: 44px;
+      padding: 2px 6px 6px 6px;
+      color: #0033ff;
+      font-family: "KaiTi", "DFKai-SB", "BiauKai", cursive, serif;
+      font-size: 12.5pt;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      outline: none;
+    }
+
+    @media (max-width: 700px) {
+      .nav-tabs-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-header-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 5mm 8mm;
+      }
+
+      body {
+        background: none !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .top-header-card,
+      .nav-tabs-grid,
+      .toolbar-row {
+        display: none !important;
+      }
+
+      .app-container,
+      .content-card {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: none !important;
+      }
+
+      .sheet-wrapper {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+      }
+
+      tr.section-row td {
+        background-color: #bfbfbf !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 頂部標題卡 -->
+    <div class="top-header-card">
+      <div>
+        <div class="top-header-title">香港基督少年軍 總部步操比賽 2026-2027</div>
+        <div class="top-header-meta" id="lastUpdatedText">技巧分紙(第二評判)</div>
+      </div>
+      <a href="https://bbhk-drill-competition.github.io/2627/" class="btn-home">
+        <span>🏠</span>
+        <span>回到首頁</span>
+      </a>
+    </div>
+
+    <!-- 兩個盃賽按鈕：主席盃 / 會長盃 -->
+    <div class="nav-tabs-grid">
+      <button type="button" class="nav-tab-btn active" id="tabPresidentCup" onclick="selectCup('president')">
+        <span>📋</span>
+        <span>主席盃</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tabPresidentGeneralCup" onclick="selectCup('president_general')">
+        <span>📋</span>
+        <span>會長盃</span>
+      </button>
+    </div>
+
+    <!-- 主內容卡片 -->
+    <div class="content-card">
+      <div class="toolbar-row">
+        <div class="toolbar-controls">
+          <div class="field-group">
+            <label for="companySelect">參賽分隊：</label>
+            <select id="companySelect">
+              <option value="">讀取中...</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="headcountInput">參賽人數 (Ref)：</label>
+            <input type="text" id="headcountInput" value="" style="width: 72px;" placeholder="自動讀取">
+          </div>
+
+          <div class="field-group">
+            <label for="judgeInput">評判：</label>
+            <input type="text" id="judgeInput" value="" style="width: 115px;">
+          </div>
+        </div>
+
+        <button type="button" class="btn-print-ui" onclick="window.print()">列印 / 儲存 PDF</button>
+        <div class="status-text" id="statusBar">已選擇「主席盃」，正在讀取分隊及「第二評判技巧分紙」資料...</div>
+      </div>
+
+      <div class="sheet-wrapper">
+        <div class="header-title">
+          <h1>香港基督少年軍</h1>
+          <h2 id="cupSubtitle">2026-2027年度 步操比賽 (主席盃)</h2>
+          <h3 id="divisionTitle">初級組技巧分紙(第二評判)</h3>
+        </div>
+
+        <div class="meta-row">
+          <div class="meta-item">
+            參賽分隊 ：<span class="underline-field" id="displayCompany">&nbsp;</span>
+          </div>
+          <div class="meta-item">
+            參賽人數 ：<span class="underline-field" id="displayHeadcount">&nbsp;</span>
+          </div>
+          <div class="meta-item">
+            評判 ：<span class="underline-field" id="displayJudge">&nbsp;</span>
+          </div>
+        </div>
+
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th colspan="2" class="th-title">
+                <span class="main">Sequences of Performance</span>
+                <span class="sub">All marks range from 1 to 4 (1=Done, 4=Excellent)</span>
+              </th>
+              <th class="criteria-col">齊<br>整</th>
+              <th class="criteria-col">完<br>美</th>
+              <th class="criteria-col">士<br>氣</th>
+              <th class="criteria-col">拍<br>子</th>
+            </tr>
+          </thead>
+          <tbody id="mainScoreTableBody"></tbody>
+        </table>
+
+        <table class="score-table commander-table">
+          <thead>
+            <tr>
+              <th colspan="2" class="th-title">
+                <span class="main">Commander</span>
+                <span class="sub">All marks range from 1 to 4 (1=Done, 4=Excellent)</span>
+              </th>
+              <th class="score-col">1<br>Done</th>
+              <th class="score-col">2<br>Passable</th>
+              <th class="score-col">3<br>Good</th>
+              <th class="score-col">4<br>Excellent</th>
+            </tr>
+          </thead>
+          <tbody id="commanderScoreTableBody"></tbody>
+        </table>
+
+        <div class="remarks-section">
+          <div class="remarks-label">評語 ：</div>
+          <div class="remarks-content" id="remarksContent" contenteditable="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_MAIN_ITEMS = [
+      { type: 'section', code: '1', text: 'March on' },
+      { type: 'section', code: '2', text: 'Saluting and Turning at the halt', groupKeys: ['2.2a', '2.2b', '2.2c', '2.2d'] },
+      { type: 'item', code: '2a', text: 'SQUAD, ATTEN -- SHUN' },
+      { type: 'item', code: '2b', text: 'FOR INSPECTION, OPEN ORDER -- MARCH' },
+      { type: 'item', code: '2c', text: 'CLOSE ORDER -- MARCH' },
+      { type: 'item', code: '2d', text: 'TURN TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '2e', text: 'TURN ABOUT, ABOUT -- TURN' },
+      { type: 'item', code: '2f', text: 'INCLINE TO THE RIGHT, RIGHT IN -- CLINE' },
+      { type: 'item', code: '2g', text: 'TURN ABOUT, ABOUT -- TURN' },
+      { type: 'item', code: '2h', text: 'INCLINE TO THE LEFT, LEFT IN -- CLINE' },
+      { type: 'item', code: '2i', text: 'TURN TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '2j', text: 'SALUTE TO THE FRONT -- SALUTE' },
+      { type: 'section', code: '3', text: 'Stepping', groupKeys: ['2.3a', '2.3b', '2.3c', '2.3d'] },
+      { type: 'item', code: '3a', text: 'FIVE PACES STEP BACK -- MARCH' },
+      { type: 'item', code: '3b', text: 'FIVE PACES RIGHT CLOSE -- MARCH' },
+      { type: 'item', code: '3c', text: 'FIVE PACES STEP FORWARD -- MARCH' },
+      { type: 'item', code: '3d', text: 'FIVE PACES LEFT CLOSE -- MARCH' },
+      { type: 'section', code: '4', text: 'Changing Direction (Halt to Move)', groupKeys: ['2.4a', '2.4b', '2.4c', '2.4d'] },
+      { type: 'item', code: '4a', text: 'BY THE LEFT, CHANGE DIRECTION LEFT, LEFT -- FORM' },
+      { type: 'item', code: '4b', text: 'QUICK -- MARCH' },
+      { type: 'item', code: '4c', text: 'FOR -- WARD, BY THE RIGHT' },
+      { type: 'item', code: '4d', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'section', code: '5', text: 'Turnings when marking time', groupKeys: ['2.5a', '2.5b', '2.5c', '2.5d'] },
+      { type: 'item', code: '5a', text: 'MARK -- TIME' },
+      { type: 'item', code: '5b', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '5c', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'item', code: '5d', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '5e', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'item', code: '5f', text: 'FOR -- WARD' },
+      { type: 'item', code: '5g', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'section', code: '6', text: 'Changing Direction (Move to Halt)', groupKeys: ['2.6a', '2.6b', '2.6c', '2.6d'] },
+      { type: 'item', code: '6a', text: 'BY THE RIGHT, CHANGE DIRECTION RIGHT,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AT THE HALT, RIGHT -- FORM' },
+      { type: 'item', code: '6b', text: 'DRESSING WITH FULL INTERVALS, RIGHT -- DRESS' },
+      { type: 'section', code: '7', text: 'Turning on the March', groupKeys: ['2.7a', '2.7b', '2.7c', '2.7d'] },
+      { type: 'item', code: '7a', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7b', text: 'BY THE LEFT, QUICK -- MARCH' },
+      { type: 'item', code: '7c', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7d', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7e', text: 'BY THE RIGHT, CHANGE DIRECTION RIGHT, RIGHT -- WHEEL' },
+      { type: 'item', code: '7f', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7g', text: 'BREAK INTO SLOW TIME, SLOW -- MARCH' },
+      { type: 'item', code: '7h', text: 'BREAK INTO QUICK TIME, QUICK -- MARCH' },
+      { type: 'item', code: '7i', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7j', text: 'BY THE LEFT, CHANGE DIRECTION LEFT, LEFT -- WHEEL' },
+      { type: 'item', code: '7k', text: 'BY THE RIGHT' },
+      { type: 'item', code: '7l', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7m', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7n', text: 'SQUAD -- HALT' },
+      { type: 'item', code: '7o', text: 'BY THE RIGHT, AT THE HALT, ON THE RIGHT, FORM -- SQUAD' },
+      { type: 'item', code: '7p', text: 'QUICK -- MARCH' },
+      { type: 'item', code: '7q', text: 'BY THE RIGHT' },
+      { type: 'item', code: '7r', text: 'DRESSING WITH FULL INTERVALS, RIGHT -- DRESS' },
+      { type: 'item', code: '7s', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7t', text: 'BY THE LEFT, AT THE HALT, ON THE LEFT, FORM -- SQUAD' },
+      { type: 'item', code: '7u', text: 'QUICK -- MARCH' },
+      { type: 'item', code: '7v', text: 'BY THE LEFT' },
+      { type: 'item', code: '7w', text: 'DRESSING WITH FULL INTERVALS, RIGHT -- DRESS' },
+      { type: 'item', code: '7x', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7y', text: 'BY THE LEFT, QUICK -- MARCH' },
+      { type: 'item', code: '7z', text: 'SQUAD -- HALT' },
+      { type: 'item', code: '7aa', text: 'TURN TO THE LEFT, LEFT -- TURN' },
+      { type: 'section', code: '8', text: 'Advance in Review Order (7 paces, halt on the 8th pace)', groupKeys: ['2.8a', '2.8b', '2.8c', '2.8d'] },
+      { type: 'item', code: '8a', text: 'SQUAD WILL ADVANCE IN REVIEW ORDER, BY THE CENTER,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;QUICK -- MARCH' },
+      { type: 'item', code: '8b', text: 'GENERAL SALUTE -- SALUTE' },
+      { type: 'section', code: '9', text: 'March Past and March Off', groupKeys: ['2.9a', '2.9b', '2.9c', '2.9d'] },
+      { type: 'item', code: '9a', text: 'SQUAD WILL MARCH PAST AND MARCH OFF IN LINE,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '9b', text: 'BY THE LEFT, QUICK -- MARCH' },
+      { type: 'item', code: '9c', text: 'CHANGE DIRECTION LEFT, LEFT --WHEEL' },
+      { type: 'item', code: '9d', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '9e', text: 'BY THE RIGHT, EYES -- RIGHT' },
+      { type: 'item', code: '9f', text: 'EYES -- FRONT' }
+    ];
+
+    const FALLBACK_COMMANDER_ITEMS = [
+      { keys: ['C1', 'Words of Command', '10a'], text: 'Words of Command' },
+      { keys: ['C2', 'Control of Team', '10b'], text: 'Control of Team' },
+      { keys: ['C3', 'Personal Drill', '10c'], text: 'Personal Drill' }
+    ];
+
+    const CUP_CONFIGS = {
+      president: {
+        key: 'president',
+        label: '主席盃',
+        sheetId: '1iDXM08lohhwzWY8qpyLKHK36fE3D0t2-X1v9zjzwgsg',
+        tabScores: '第二評判技巧',
+        tabSheetPreview: '第二評判技巧分紙',
+        tabRef: 'Ref',
+        remarkRow: 41,
+        subtitle: '2026-2027年度 步操比賽 (主席盃)',
+        divisionTitle: '初級組技巧分紙(第二評判)',
+        defaultJudge: ''
+      },
+      president_general: {
+        key: 'president_general',
+        label: '會長盃',
+        sheetId: '1c8QBkxghgkB7kgK_vsW_pcrcGV6OV76FjaGW7wNnZow',
+        tabScores: '第二評判技巧',
+        tabSheetPreview: '第二評判技巧分紙',
+        tabRef: 'Ref',
+        remarkRow: 45,
+        subtitle: '2026-2027年度 步操比賽 (會長盃)',
+        divisionTitle: '中級組技巧分紙(第二評判)',
+        defaultJudge: '黃碩文'
+      }
+    };
+
+    let activeCupKey = 'president';
+    let currentMainItems = FALLBACK_MAIN_ITEMS;
+    let currentCommanderItems = FALLBACK_COMMANDER_ITEMS;
+    let sheetScoreData = {};
+    let refHeadcountMap = {};
+    let companyColsList = [];
+    let companyColLetterMap = {};
+    const commentCache = {};
+
+    function getActiveConfig() {
+      return CUP_CONFIGS[activeCupKey] || CUP_CONFIGS.president;
+    }
+
+    function escapeRegExp(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function stripDuplicateCodePrefix(text, code) {
+      let cleaned = String(text || '').trim();
+      if (!cleaned) return '';
+      if (code) {
+        const exactPrefixRegex = new RegExp(`^${escapeRegExp(code)}(?:[\\s.:\\-–—]+)`, 'i');
+        cleaned = cleaned.replace(exactPrefixRegex, '').trim();
+      }
+      cleaned = cleaned.replace(/^\d{1,2}[a-z]{0,2}(?:[.\-–—]\d+[a-z]*)?\s+(?=[A-Za-z])/i, '').trim();
+      return cleaned;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/\n/g, '<br>');
+    }
+
+    function formatNowHKT() {
+      const now = new Date();
+      const opts = {
+        timeZone: 'Asia/Hong_Kong',
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      };
+      return new Intl.DateTimeFormat('zh-HK', opts).format(now);
+    }
+
+    function updateLastUpdatedStamp() {
+      document.getElementById('lastUpdatedText').textContent = `技巧分紙(第二評判)`;
+    }
+
+    function updateCupButtonsUI() {
+      document.getElementById('tabPresidentCup').classList.toggle('active', activeCupKey === 'president');
+      document.getElementById('tabPresidentGeneralCup').classList.toggle('active', activeCupKey === 'president_general');
+
+      const cfg = getActiveConfig();
+      document.getElementById('cupSubtitle').textContent = cfg.subtitle;
+      document.getElementById('divisionTitle').textContent = cfg.divisionTitle;
+      document.title = `香港基督少年軍 總部步操比賽 2026-2027 - ${cfg.label} 技巧分紙`;
+
+      const judgeInput = document.getElementById('judgeInput');
+      judgeInput.value = cfg.defaultJudge;
+      document.getElementById('displayJudge').textContent = cfg.defaultJudge || '\u00A0';
+    }
+
+    async function fetchGviz(sheetId, sheetName) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}（分頁「${sheetName}」）`);
+        const text = await res.text();
+        const start = text.indexOf('{');
+        const end = text.lastIndexOf('}');
+        if (start === -1 || end === -1) throw new Error(`「${sheetName}」回傳非 JSON 格式（可能未公開檢視或需登入）`);
+        return JSON.parse(text.slice(start, end + 1));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchSingleCellGviz(sheetId, sheetName, cellRef) {
+      const range = `${cellRef}:${cellRef}`;
+      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&range=${encodeURIComponent(range)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`無法讀取 ${cellRef}`);
+      const text = await res.text();
+      const start = text.indexOf('{');
+      const end = text.lastIndexOf('}');
+      if (start === -1 || end === -1) return '';
+      const json = JSON.parse(text.slice(start, end + 1));
+      const cell = json?.table?.rows?.[0]?.c?.[0];
+      if (!cell) return '';
+      return String(cell.v ?? cell.f ?? '').trim();
+    }
+
+    function cellVal(cell) {
+      if (!cell) return '';
+      if (cell.v !== null && cell.v !== undefined && String(cell.v).trim() !== '') return String(cell.v).trim();
+      if (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '') return String(cell.f).trim();
+      return '';
+    }
+
+    function colIdxToLetter(idx) {
+      let s = '';
+      let n = idx;
+      while (n >= 0) {
+        s = String.fromCharCode((n % 26) + 65) + s;
+        n = Math.floor(n / 26) - 1;
+      }
+      return s;
+    }
+
+    // 依 formula =xlookup(N8,'第二評判技巧'!$A:$A,...) 讀取每組項目前一行 N/O/P/Q（索引 13..16）嘅 key
+    function parsePreviewSheetItems(gviz) {
+      const rows = gviz?.table?.rows || [];
+      if (rows.length === 0) return null;
+
+      const parsedMain = [];
+      const parsedCmd = [];
+      let mode = 'main';
+      let lastNpqKeys = null;
+
+      for (const r of rows) {
+        const c = r.c || [];
+        const colA = cellVal(c[0]);
+        const colB = cellVal(c[1]);
+        const colC = cellVal(c[2]);
+        const colD = cellVal(c[3]);
+        const colE = cellVal(c[4]);
+        const colF = cellVal(c[5]);
+        // Column N=13, O=14, P=15, Q=16
+        const npqVals = [cellVal(c[13]), cellVal(c[14]), cellVal(c[15]), cellVal(c[16])];
+
+        const combinedText = [colB, colC, colD, colE, colF].filter(Boolean).join(' ').trim();
+        const combinedAll = [colA, colB, colC, colD, colE, colF].filter(Boolean).join(' ').trim();
+
+        if (/參賽分隊|參賽人數|評判\s*：|香港基督少年軍|步操比賽|技巧分紙/i.test(combinedAll)) {
+          continue;
+        }
+        if (/^\d{1,3}$/.test(combinedText) && !colA) {
+          continue;
+        }
+
+        if (/Sequences of Performance/i.test(combinedAll) || /All marks range from 1 to 4/i.test(combinedAll)) {
+          mode = 'main';
+          lastNpqKeys = null;
+          continue;
+        }
+        if (/^Commander$/i.test(combinedText) || /Words of Command/i.test(combinedText)) {
+          mode = 'commander';
+          if (/Words of Command/i.test(combinedText) && !parsedCmd.some(x => x.text === 'Words of Command')) {
+            parsedCmd.push({ keys: ['C1', 'Words of Command', '10a'], text: 'Words of Command' });
+          }
+          continue;
+        }
+        if (/Control of Team/i.test(combinedText)) {
+          mode = 'commander';
+          if (!parsedCmd.some(x => x.text === 'Control of Team')) {
+            parsedCmd.push({ keys: ['C2', 'Control of Team', '10b'], text: 'Control of Team' });
+          }
+          continue;
+        }
+        if (/Personal Drill/i.test(combinedText)) {
+          mode = 'commander';
+          if (!parsedCmd.some(x => x.text === 'Personal Drill')) {
+            parsedCmd.push({ keys: ['C3', 'Personal Drill', '10c'], text: 'Personal Drill' });
+          }
+          continue;
+        }
+
+        if (/齊\s*整|完\s*美|士\s*氣|拍\s*子|^1\s*Done$/i.test(npqVals.join(' ')) || /1\s*Done/i.test(combinedAll)) {
+          continue;
+        }
+
+        if (mode === 'commander') {
+          if (parsedCmd.length >= 3) continue;
+          if (!combinedText) continue;
+          if (/Commander|Done|Passable|Good|Excellent|評語|口令|錯誤|太急|選擇評語|其他評語/i.test(combinedText)) continue;
+          parsedCmd.push({ keys: [combinedText], text: escapeHtml(combinedText) });
+          continue;
+        }
+
+        const isNumberSection = /^[1-9]$/.test(colA) && !colB && combinedText;
+        const isTextSection = !colA && !colB && combinedText;
+
+        if (isNumberSection || isTextSection) {
+          const secCode = isNumberSection ? colA : ((combinedText.match(/^(\d+)\b/) || [])[1] || '');
+          const hasKeys = npqVals.some(Boolean);
+          parsedMain.push({
+            type: 'section',
+            code: secCode,
+            text: escapeHtml(combinedText),
+            groupKeys: hasKeys ? npqVals : null
+          });
+          lastNpqKeys = hasKeys ? npqVals : null;
+          continue;
+        }
+
+        const itemCode = colB || colA;
+        const cleanDesc = stripDuplicateCodePrefix(combinedText, itemCode);
+        if (itemCode && cleanDesc) {
+          const rowGroupKeys = lastNpqKeys ? [...lastNpqKeys] : null;
+          lastNpqKeys = null;
+          parsedMain.push({
+            type: 'item',
+            code: itemCode,
+            text: escapeHtml(cleanDesc),
+            groupKeys: rowGroupKeys
+          });
+        }
+      }
+
+      if (parsedMain.length === 0) return null;
+
+      return {
+        mainItems: parsedMain,
+        commanderItems: parsedCmd.length > 0 ? parsedCmd : FALLBACK_COMMANDER_ITEMS
+      };
+    }
+
+    function parseRef(gviz) {
+      refHeadcountMap = {};
+      (gviz?.table?.rows || []).forEach(r => {
+        const comp = cellVal(r.c?.[4]);
+        const cnt = cellVal(r.c?.[5]);
+        if (comp && cnt) refHeadcountMap[comp] = cnt;
+      });
+    }
+
+    function isCompanyHeaderValue(v) {
+      if (!v) return false;
+      if (/^分數$|^比重後分數$|^項目$|^比重$|^主評判$|^第二評判$/i.test(v)) return false;
+      return true;
+    }
+
+    function parseScores(gviz) {
+      const rows = gviz?.table?.rows || [];
+      companyColsList = [];
+      companyColLetterMap = {};
+
+      (gviz?.table?.cols || []).forEach((col, idx) => {
+        if (idx >= 2 && col.label) {
+          const lbl = col.label.trim();
+          if (isCompanyHeaderValue(lbl)) {
+            const letter = colIdxToLetter(idx);
+            companyColsList.push({ company: lbl, colIndex: idx, colLetter: letter });
+            companyColLetterMap[lbl] = letter;
+          }
+        }
+      });
+
+      if (companyColsList.length === 0) {
+        for (const r of rows) {
+          const found = [];
+          (r.c || []).forEach((c, idx) => {
+            const v = cellVal(c);
+            if (idx >= 2 && isCompanyHeaderValue(v)) {
+              const letter = colIdxToLetter(idx);
+              found.push({ company: v, colIndex: idx, colLetter: letter });
+            }
+          });
+          if (found.length >= 2) {
+            found.forEach(item => {
+              companyColsList.push(item);
+              companyColLetterMap[item.company] = item.colLetter;
+            });
+            break;
+          }
+        }
+      }
+
+      sheetScoreData = {};
+      companyColsList.forEach(c => {
+        sheetScoreData[c.company] = {};
+      });
+
+      rows.forEach(r => {
+        const c = r.c || [];
+        const k = cellVal(c[0]) || cellVal(c[1]);
+        if (!k || k === '評語' || k === '選擇評語' || k === '其他評語' || k === '項目') return;
+        companyColsList.forEach(comp => {
+          const raw = cellVal(c[comp.colIndex]);
+          if (raw !== '' && !isNaN(Number(raw))) {
+            sheetScoreData[comp.company][k] = Number(raw);
+          }
+        });
+      });
+    }
+
+    async function loadTeamRemarkComment(companyId, colLetter, forceRefresh = false) {
+      const cfg = getActiveConfig();
+      const remarkRow = cfg.remarkRow;
+      const cacheKey = `${cfg.key}::${companyId}::r${remarkRow}`;
+      const remarksEl = document.getElementById('remarksContent');
+      const statusBar = document.getElementById('statusBar');
+
+      if (!colLetter || colLetter === '?') {
+        remarksEl.textContent = commentCache[cacheKey] || '';
+        statusBar.textContent = `✅ [${cfg.label}] ${companyId}分隊 ：空白（可直接點擊評語線輸入）`;
+        statusBar.style.color = '#15803d';
+        return;
+      }
+
+      const cellRef = `${colLetter}${remarkRow}`;
+      if (!forceRefresh && Object.prototype.hasOwnProperty.call(commentCache, cacheKey)) {
+        const cached = commentCache[cacheKey];
+        remarksEl.textContent = cached;
+        statusBar.textContent = `✅ [${cfg.label}] ${companyId}分隊 ：${cached ? '已讀取' : '空白（可直接點擊評語線輸入）'}`;
+        statusBar.style.color = '#15803d';
+        return;
+      }
+
+      remarksEl.textContent = '';
+      statusBar.textContent = `正在讀取 [${cfg.label}] ${companyId}分隊評語...`;
+      statusBar.style.color = '#6b7280';
+
+      try {
+        const comment = await fetchSingleCellGviz(cfg.sheetId, cfg.tabScores, cellRef);
+        commentCache[cacheKey] = comment;
+
+        if (activeCupKey === cfg.key && document.getElementById('companySelect').value === companyId) {
+          remarksEl.textContent = comment;
+          statusBar.textContent = `✅ [${cfg.label}] ${companyId}分隊 ：${comment ? '已讀取' : '空白（可直接點擊評語線輸入）'}`;
+          statusBar.style.color = '#15803d';
+        }
+      } catch (err) {
+        if (activeCupKey === cfg.key && document.getElementById('companySelect').value === companyId) {
+          statusBar.textContent = `⚠️ [${cfg.label}] ${companyId}分隊 ：讀取失敗（可直接點擊評語線輸入）`;
+          statusBar.style.color = '#dc2626';
+        }
+      }
+    }
+
+    function formatDisplayNumber(val) {
+      if (val === '' || val === null || val === undefined) return '';
+      const num = Number(val);
+      if (!isNaN(num)) return String(num);
+      return String(val);
+    }
+
+    function buildTickCellsHtml(mark) {
+      return [1, 2, 3, 4].map(n => `<td class="tick-cell">${mark === n ? '✔' : ''}</td>`).join('');
+    }
+
+    function renderSheet(companyId, forceRemarkRefresh = false) {
+      document.getElementById('displayCompany').textContent = companyId && companyId !== '-' ? companyId : '\u00A0';
+      const refCount = refHeadcountMap[companyId] || '';
+      document.getElementById('headcountInput').value = refCount;
+      document.getElementById('displayHeadcount').textContent = refCount || '\u00A0';
+
+      const scores = sheetScoreData[companyId] || {};
+      const mainTbody = document.getElementById('mainScoreTableBody');
+      mainTbody.innerHTML = '';
+
+      let pendingSectionKeys = null;
+      let i = 0;
+
+      while (i < currentMainItems.length) {
+        const row = currentMainItems[i];
+        if (row.type === 'section') {
+          if (Array.isArray(row.groupKeys) && row.groupKeys.some(Boolean)) {
+            pendingSectionKeys = row.groupKeys;
+          }
+          const tr = document.createElement('tr');
+          tr.className = 'section-row';
+          tr.innerHTML = `<td class="section-code">${row.code}</td><td class="item-desc">${row.text}</td><td></td><td></td><td></td><td></td>`;
+          mainTbody.appendChild(tr);
+          i++;
+          continue;
+        }
+
+        const groupItems = [];
+        while (i < currentMainItems.length && currentMainItems[i].type !== 'section') {
+          groupItems.push(currentMainItems[i]);
+          i++;
+        }
+
+        const spanCount = groupItems.length;
+        const activeKeys = pendingSectionKeys || groupItems[0]?.groupKeys || [];
+        pendingSectionKeys = null;
+
+        const fourScores = [0, 1, 2, 3].map(idx => {
+          const lookupKey = activeKeys[idx];
+          if (lookupKey && scores[lookupKey] !== undefined) {
+            return formatDisplayNumber(scores[lookupKey]);
+          }
+          return '';
+        });
+
+        groupItems.forEach((item, idx) => {
+          const tr = document.createElement('tr');
+          const mergedCellsHtml = idx === 0
+            ? fourScores.map(val => `<td class="num-cell" rowspan="${spanCount}">${val}</td>`).join('')
+            : '';
+
+          tr.innerHTML = `
+            <td class="item-code">${item.code}</td>
+            <td class="item-desc">${item.text}</td>
+            ${mergedCellsHtml}
+          `;
+          mainTbody.appendChild(tr);
+        });
+      }
+
+      // Commander 區塊與第一評判相同：1~4 欄以 ✔ 顯示
+      const cmdTbody = document.getElementById('commanderScoreTableBody');
+      cmdTbody.innerHTML = '';
+
+      currentCommanderItems.forEach(item => {
+        let mark = 0;
+        for (const k of item.keys) {
+          if (scores[k] !== undefined) {
+            mark = Number(scores[k]) || 0;
+            break;
+          }
+        }
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="item-code"></td>
+          <td class="item-desc">${item.text}</td>
+          ${buildTickCellsHtml(mark)}
+        `;
+        cmdTbody.appendChild(tr);
+      });
+
+      const colLetter = companyColLetterMap[companyId] || '';
+      loadTeamRemarkComment(companyId, colLetter, forceRemarkRefresh);
+    }
+
+    async function loadCupData(cupKey, preserveCompany = false) {
+      activeCupKey = cupKey;
+      updateCupButtonsUI();
+
+      const cfg = getActiveConfig();
+      const statusBar = document.getElementById('statusBar');
+      const select = document.getElementById('companySelect');
+      const prevCompany = preserveCompany ? select.value : '';
+
+      currentMainItems = FALLBACK_MAIN_ITEMS;
+      currentCommanderItems = FALLBACK_COMMANDER_ITEMS;
+      sheetScoreData = {};
+      refHeadcountMap = {};
+      companyColsList = [];
+      companyColLetterMap = {};
+      if (!preserveCompany) {
+        select.innerHTML = '<option value="">讀取中...</option>';
+        document.getElementById('remarksContent').textContent = '';
+        renderSheet('-');
+      }
+      statusBar.textContent = `正在讀取「${cfg.label}」嘅「${cfg.tabSheetPreview}」及「${cfg.tabScores}」資料...`;
+      statusBar.style.color = '#6b7280';
+
+      try {
+        const [previewGviz, scoresGviz, refGviz] = await Promise.allSettled([
+          fetchGviz(cfg.sheetId, cfg.tabSheetPreview),
+          fetchGviz(cfg.sheetId, cfg.tabScores),
+          fetchGviz(cfg.sheetId, cfg.tabRef)
+        ]);
+
+        if (previewGviz.status === 'fulfilled') {
+          const parsedItems = parsePreviewSheetItems(previewGviz.value);
+          if (parsedItems) {
+            currentMainItems = parsedItems.mainItems;
+            currentCommanderItems = parsedItems.commanderItems;
+          }
+        }
+
+        if (refGviz.status === 'fulfilled') {
+          parseRef(refGviz.value);
+        }
+
+        if (scoresGviz.status === 'fulfilled') {
+          parseScores(scoresGviz.value);
+          select.innerHTML = '';
+          companyColsList.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.company;
+            opt.textContent = c.company;
+            select.appendChild(opt);
+          });
+
+          if (companyColsList.length > 0) {
+            const targetCompany = companyColsList.some(c => c.company === prevCompany)
+              ? prevCompany
+              : companyColsList[0].company;
+            select.value = targetCompany;
+            renderSheet(targetCompany, preserveCompany);
+            updateLastUpdatedStamp();
+          } else {
+            statusBar.textContent = `⚠️ [${cfg.label}] 已連線但搵唔到分隊編號，請檢查分頁名稱及欄位。`;
+            statusBar.style.color = '#dc2626';
+          }
+        } else {
+          const reason = scoresGviz.reason?.message || '未知錯誤';
+          renderSheet('-');
+          updateLastUpdatedStamp();
+          statusBar.textContent = `⚠️ [${cfg.label}] 讀取「${cfg.tabScores}」失敗：${reason}（分紙項目已套用預設/分紙結構，評語行數：第 ${cfg.remarkRow} 行）`;
+          statusBar.style.color = '#dc2626';
+        }
+      } catch (err) {
+        statusBar.textContent = `⚠️ [${cfg.label}] 同步失敗：${err.message || err}`;
+        statusBar.style.color = '#dc2626';
+      }
+    }
+
+    function selectCup(cupKey) {
+      if (!CUP_CONFIGS[cupKey]) return;
+      loadCupData(cupKey, false);
+    }
+
+    document.getElementById('companySelect').addEventListener('change', (e) => renderSheet(e.target.value, false));
+    document.getElementById('headcountInput').addEventListener('input', (e) => {
+      document.getElementById('displayHeadcount').textContent = e.target.value || '\u00A0';
+    });
+    document.getElementById('judgeInput').addEventListener('input', (e) => {
+      document.getElementById('displayJudge').textContent = e.target.value || '\u00A0';
+    });
+    document.getElementById('remarksContent').addEventListener('input', (e) => {
+      const currentCompany = document.getElementById('companySelect').value;
+      if (currentCompany) {
+        const remarkRow = getActiveConfig().remarkRow;
+        const cacheKey = `${activeCupKey}::${currentCompany}::r${remarkRow}`;
+        commentCache[cacheKey] = e.target.textContent;
+      }
+    });
+
+    loadCupData('president', false);
+  </script>
+</body>
+</html>
