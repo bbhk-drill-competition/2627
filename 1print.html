@@ -51,7 +51,7 @@
       margin-top: 3px;
     }
 
-    .btn-refresh {
+    .btn-home {
       background-color: #1d4ed8;
       color: #ffffff;
       border: none;
@@ -63,16 +63,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
       box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
       transition: background-color 0.15s ease, transform 0.1s ease;
       white-space: nowrap;
     }
 
-    .btn-refresh:hover {
+    .btn-home:hover {
       background-color: #1e40af;
     }
 
-    .btn-refresh:active {
+    .btn-home:active {
       transform: scale(0.98);
     }
 
@@ -402,10 +403,10 @@
         <div class="top-header-title">香港基督少年軍 總部步操比賽 2026-2027</div>
         <div class="top-header-meta" id="lastUpdatedText">最後更新：載入中...（手動更新）</div>
       </div>
-      <button type="button" class="btn-refresh" onclick="manualRefresh()">
-        <span>↻</span>
-        <span>立即更新</span>
-      </button>
+      <a href="https://bbhk-drill-competition.github.io/2627/" class="btn-home">
+        <span>🏠</span>
+        <span>回到首頁</span>
+      </a>
     </div>
 
     <!-- 兩個盃賽按鈕：主席盃 / 會長盃 -->
@@ -1080,15 +1081,6 @@
     function selectCup(cupKey) {
       if (!CUP_CONFIGS[cupKey]) return;
       loadCupData(cupKey, false);
-    }
-
-    function manualRefresh() {
-      const cfg = getActiveConfig();
-      const currentCompany = document.getElementById('companySelect').value;
-      if (currentCompany) {
-        delete commentCache[`${cfg.key}::${currentCompany}::r${cfg.remarkRow}`];
-      }
-      loadCupData(activeCupKey, true);
     }
 
     document.getElementById('companySelect').addEventListener('change', (e) => renderSheet(e.target.value, false));
