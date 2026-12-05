@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>香港基督少年軍 2026-2027年度 步操比賽 (會長盃) - 中級組技巧分紙(第一評判)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", "PMingLiU", "MingLiU", "Noto Serif TC", serif;
+      background-color: #f0f2f5;
+      color: #000;
+      padding: 20px;
+    }
+
+    /* 網頁操作控制列（列印時自動隱藏） */
+    .control-panel {
+      max-width: 210mm;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-group label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .control-group select,
+    .control-group input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .btn-print {
+      background-color: #0044cc;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background-color: #003399;
+    }
+
+    .status-bar {
+      width: 100%;
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* A4 分紙主體 */
+    .sheet-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #fff;
+      padding: 8mm 12mm;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 標題區 */
+    .header-title {
+      text-align: center;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .header-title h1 {
+      font-size: 15pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .header-title h2,
+    .header-title h3 {
+      font-size: 13pt;
+      font-weight: bold;
+    }
+
+    /* 分隊、人數、評判資訊列 */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 8px;
+      font-size: 11.5pt;
+      font-weight: bold;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .company-pill {
+      display: inline-block;
+      background-color: #e6e8eb;
+      padding: 1px 28px;
+      border-radius: 10px;
+      margin-left: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      min-width: 85px;
+      text-align: center;
+    }
+
+    .underline-field {
+      display: inline-block;
+      border-bottom: 1.5px solid #000;
+      min-width: 105px;
+      text-align: center;
+      margin-left: 6px;
+      color: #0022cc;
+      font-family: "KaiTi", "DFKai-SB", "BiauKai", cursive, sans-serif;
+      font-size: 13pt;
+      line-height: 1.1;
+      padding: 0 10px;
+    }
+
+    /* 主評分表格 & Commander 評分表格 */
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid #000;
+      font-size: 9.2pt;
+    }
+
+    table.commander-table {
+      margin-top: 8px;
+    }
+
+    table.score-table th,
+    table.score-table td {
+      border: 1px solid #000;
+      padding: 1.5px 6px;
+      vertical-align: middle;
+      line-height: 1.2;
+    }
+
+    table.score-table thead th {
+      font-weight: bold;
+      text-align: center;
+      padding: 3px 6px;
+      border-bottom: 1.5px solid #000;
+    }
+
+    .th-title {
+      text-align: left !important;
+      padding-left: 8px !important;
+    }
+
+    .th-title span.main {
+      font-size: 10.5pt;
+      margin-right: 18px;
+    }
+
+    .th-title span.sub {
+      font-size: 9.5pt;
+      font-weight: normal;
+    }
+
+    .score-col {
+      width: 54px;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* 大項分類列（灰色底） */
+    tr.section-row td {
+      background-color: #bfbfbf;
+      font-weight: bold;
+      font-size: 9.8pt;
+      padding: 2px 6px;
+    }
+
+    td.item-code {
+      width: 44px;
+      text-align: right;
+      padding-right: 10px;
+    }
+
+    td.section-code {
+      width: 44px;
+      text-align: center;
+    }
+
+    td.item-desc {
+      text-align: left;
+      padding-left: 8px;
+      letter-spacing: 0.1px;
+    }
+
+    /* 藍色剔號 */
+    td.tick-cell {
+      text-align: center;
+      font-family: "Segoe UI Symbol", "DejaVu Sans", Arial, sans-serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      color: #0033ff;
+      padding: 0;
+    }
+
+    /* 評語區 */
+    .remarks-section {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      font-size: 11.5pt;
+    }
+
+    .remarks-label {
+      font-weight: bold;
+      white-space: nowrap;
+      padding-top: 4px;
+      margin-right: 8px;
+    }
+
+    .remarks-content {
+      flex: 1;
+      border-bottom: 1.5px solid #000;
+      min-height: 44px;
+      padding: 2px 6px 6px 6px;
+      color: #0033ff;
+      font-family: "KaiTi", "DFKai-SB", "BiauKai", cursive, serif;
+      font-size: 12.5pt;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    /* 列印專用樣式 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 5mm 8mm;
+      }
+
+      body {
+        background: none;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .control-panel {
+        display: none !important;
+      }
+
+      .sheet-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      tr.section-row td {
+        background-color: #bfbfbf !important;
+      }
+
+      .company-pill {
+        background-color: #e6e8eb !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 網頁操作控制列（列印時自動隱藏） -->
+  <div class="control-panel">
+    <div class="control-group">
+      <label for="companySelect">參賽分隊：</label>
+      <select id="companySelect">
+        <option value="">讀取中...</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="headcountInput">參賽人數 (Ref)：</label>
+      <input type="text" id="headcountInput" value="" style="width: 65px;" placeholder="自動讀取">
+    </div>
+
+    <div class="control-group">
+      <label for="judgeInput">評判：</label>
+      <input type="text" id="judgeInput" value="莫禮明" style="width: 110px;">
+    </div>
+
+    <button class="btn-print" onclick="window.print()">列印 / 儲存 PDF</button>
+
+    <div class="status-bar" id="statusBar">正在同步 Google Sheet...</div>
+  </div>
+
+  <!-- A4 技巧分紙 -->
+  <div class="sheet-page">
+    <div class="header-title">
+      <h1>香港基督少年軍</h1>
+      <h2>2026-2027年度 步操比賽 (會長盃)</h2>
+      <h3>中級組技巧分紙(第一評判)</h3>
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-item">
+        參賽分隊 ：<span class="company-pill" id="displayCompany">-</span>
+      </div>
+      <div class="meta-item">
+        參賽人數 ：<span class="underline-field" id="displayHeadcount">&nbsp;</span>
+      </div>
+      <div class="meta-item">
+        評判 ：<span class="underline-field" id="displayJudge">莫禮明</span>
+      </div>
+    </div>
+
+    <!-- 主評分表 (1 至 9f) -->
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th colspan="2" class="th-title">
+            <span class="main">Sequences of Performance</span>
+            <span class="sub">All marks range from 1 to 4 (1=Done, 4=Excellent)</span>
+          </th>
+          <th class="score-col">1<br>Done</th>
+          <th class="score-col">2<br>Passable</th>
+          <th class="score-col">3<br>Good</th>
+          <th class="score-col">4<br>Excellent</th>
+        </tr>
+      </thead>
+      <tbody id="mainScoreTableBody"></tbody>
+    </table>
+
+    <!-- Commander 評分表 (C1, C2, C3) -->
+    <table class="score-table commander-table">
+      <thead>
+        <tr>
+          <th colspan="2" class="th-title">
+            <span class="main">Commander</span>
+            <span class="sub">All marks range from 1 to 4 (1=Done, 4=Excellent)</span>
+          </th>
+          <th class="score-col">1<br>Done</th>
+          <th class="score-col">2<br>Passable</th>
+          <th class="score-col">3<br>Good</th>
+          <th class="score-col">4<br>Excellent</th>
+        </tr>
+      </thead>
+      <tbody id="commanderScoreTableBody"></tbody>
+    </table>
+
+    <!-- 評語區 -->
+    <div class="remarks-section">
+      <div class="remarks-label">評語 ：</div>
+      <div class="remarks-content" id="remarksContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_ID = '1c8QBkxghgkB7kgK_vsW_pcrcGV6OV76FjaGW7wNnZow';
+    const TAB_SCORES = '第一評判技巧';
+    const TAB_REF = 'Ref';
+
+    const MAIN_ITEMS = [
+      { type: 'section', code: '1', text: 'March on' },
+      { type: 'section', code: '2', text: 'Saluting and Turning at the halt' },
+      { type: 'item', code: '2a', text: 'SQUAD, ATTEN -- SHUN' },
+      { type: 'item', code: '2b', text: 'FOR INSPECTION, OPEN ORDER -- MARCH' },
+      { type: 'item', code: '2c', text: 'CLOSE ORDER -- MARCH' },
+      { type: 'item', code: '2d', text: 'TURN TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '2e', text: 'TURN ABOUT, ABOUT -- TURN' },
+      { type: 'item', code: '2f', text: 'INCLINE TO THE RIGHT, RIGHT IN -- CLINE' },
+      { type: 'item', code: '2g', text: 'TURN ABOUT, ABOUT -- TURN' },
+      { type: 'item', code: '2h', text: 'INCLINE TO THE LEFT, LEFT IN -- CLINE' },
+      { type: 'item', code: '2i', text: 'TURN TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '2j', text: 'SALUTE TO THE FRONT -- SALUTE' },
+      { type: 'section', code: '3', text: 'Stepping' },
+      { type: 'item', code: '3a', text: 'FIVE PACES STEP BACK -- MARCH' },
+      { type: 'item', code: '3b', text: 'FIVE PACES RIGHT CLOSE -- MARCH' },
+      { type: 'item', code: '3c', text: 'FIVE PACES STEP FORWARD -- MARCH' },
+      { type: 'item', code: '3d', text: 'FIVE PACES LEFT CLOSE -- MARCH' },
+      { type: 'section', code: '4', text: 'Changing Direction (Halt to Move)' },
+      { type: 'item', code: '4a', text: 'BY THE LEFT, CHANGE DIRECTION LEFT, LEFT -- FORM' },
+      { type: 'item', code: '4b', text: 'QUICK -- MARCH' },
+      { type: 'item', code: '4c', text: 'FOR -- WARD, BY THE RIGHT' },
+      { type: 'item', code: '4d', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'section', code: '5', text: 'Turnings when marking time' },
+      { type: 'item', code: '5a', text: 'MARK -- TIME' },
+      { type: 'item', code: '5b', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '5c', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'item', code: '5d', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '5e', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'item', code: '5f', text: 'FOR -- WARD' },
+      { type: 'item', code: '5g', text: 'SQUAD WILL RETIRE, ABOUT -- TURN' },
+      { type: 'section', code: '6', text: 'Changing Direction (Move to Halt)' },
+      { type: 'item', code: '6a', text: 'BY THE RIGHT, CHANGE DIRECTION RIGHT,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AT THE HALT, RIGHT -- FORM' },
+      { type: 'item', code: '6b', text: 'DRESSING WITH FULL INTERVALS, RIGHT -- DRESS' },
+      { type: 'section', code: '7', text: 'Turning on the March' },
+      { type: 'item', code: '7a', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7b', text: 'BY THE LEFT, QUICK -- MARCH' },
+      { type: 'item', code: '7c', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7d', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7e', text: 'BY THE RIGHT, CHANGE DIRECTION RIGHT, RIGHT -- WHEEL' },
+      { type: 'item', code: '7f', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7g', text: 'BREAK INTO SLOW TIME, SLOW -- MARCH' },
+      { type: 'item', code: '7h', text: 'BREAK INTO QUICK TIME, QUICK -- MARCH' },
+      { type: 'item', code: '7i', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7j', text: 'BY THE LEFT, CHANGE DIRECTION LEFT, LEFT -- WHEEL' },
+      { type: 'item', code: '7k', text: 'BY THE RIGHT' },
+      { type: 'item', code: '7l', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7m', text: 'MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '7n', text: 'SQUAD -- HALT' },
+      { type: 'item', code: '7o', text: 'BY THE RIGHT, AT THE HALT, ON THE RIGHT, FORM -- SQUAD' },
+      { type: 'item', code: '7p', text: 'QUICK -- MARCH' },
+      { type: 'item', code: '7q', text: 'BY THE RIGHT' },
+      { type: 'item', code: '7r', text: 'DRESSING WITH FULL INTERVALS, RIGHT -- DRESS' },
+      { type: 'item', code: '7s', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7t', text: 'BY THE LEFT, AT THE HALT, ON THE LEFT, FORM -- SQUAD' },
+      { type: 'item', code: '7u', text: 'QUICK -- MARCH' },
+      { type: 'item', code: '7v', text: 'BY THE LEFT' },
+      { type: 'item', code: '7w', text: 'DRESSING WITH FULL INTERVALS, RIGHT -- DRESS' },
+      { type: 'item', code: '7x', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '7y', text: 'BY THE LEFT, QUICK -- MARCH' },
+      { type: 'item', code: '7z', text: 'SQUAD -- HALT' },
+      { type: 'item', code: '7aa', text: 'TURN TO THE LEFT, LEFT -- TURN' },
+      { type: 'section', code: '8', text: 'Advance in Review Order (7 paces, halt on the 8th pace)' },
+      { type: 'item', code: '8a', text: 'SQUAD WILL ADVANCE IN REVIEW ORDER, BY THE CENTER,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;QUICK -- MARCH' },
+      { type: 'item', code: '8b', text: 'GENERAL SALUTE -- SALUTE' },
+      { type: 'section', code: '9', text: 'March Past and March Off' },
+      { type: 'item', code: '9a', text: 'SQUAD WILL MARCH PAST AND MARCH OFF IN LINE,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MOVE TO THE RIGHT, RIGHT -- TURN' },
+      { type: 'item', code: '9b', text: 'BY THE LEFT, QUICK -- MARCH' },
+      { type: 'item', code: '9c', text: 'CHANGE DIRECTION LEFT, LEFT --WHEEL' },
+      { type: 'item', code: '9d', text: 'MOVE TO THE LEFT, LEFT -- TURN' },
+      { type: 'item', code: '9e', text: 'BY THE RIGHT, EYES -- RIGHT' },
+      { type: 'item', code: '9f', text: 'EYES -- FRONT' }
+    ];
+
+    const COMMANDER_ITEMS = [
+      { keys: ['C1', 'Words of Command', '10a'], text: 'Words of Command' },
+      { keys: ['C2', 'Control of Team', '10b'], text: 'Control of Team' },
+      { keys: ['C3', 'Personal Drill', '10c'], text: 'Personal Drill' }
+    ];
+
+    let sheetScoreData = {};
+    let remarksByCompany = {};
+    let refHeadcountMap = {};
+    let companyColsList = [];
+
+    // 執行 Google Visualization Query（tq）
+    async function runGvizQuery(sheetName, tqSql) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tq=${encodeURIComponent(tqSql)}&tqx=out:json`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`無法查詢「${sheetName}」`);
+      const text = await res.text();
+      const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+      if (!match) throw new Error(`查詢結果解析失敗`);
+      return JSON.parse(match[1]);
+    }
+
+    function cellVal(cell) {
+      if (!cell) return '';
+      if (cell.v !== null && cell.v !== undefined && String(cell.v).trim() !== '') return String(cell.v).trim();
+      if (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '') return String(cell.f).trim();
+      return '';
+    }
+
+    function colIdxToLetter(idx) {
+      let s = '';
+      let n = idx;
+      while (n >= 0) {
+        s = String.fromCharCode((n % 26) + 65) + s;
+        n = Math.floor(n / 26) - 1;
+      }
+      return s;
+    }
+
+    function letterToColIdx(letter) {
+      let idx = 0;
+      for (let i = 0; i < letter.length; i++) {
+        idx = idx * 26 + (letter.charCodeAt(i) - 64);
+      }
+      return idx - 1;
+    }
+
+    // 1. Query Ref 分頁（E 欄分隊，F 欄人數）
+    async function loadRefQuery() {
+      const gviz = await runGvizQuery(TAB_REF, "select E, F where E is not null");
+      refHeadcountMap = {};
+      (gviz.table.rows || []).forEach(r => {
+        const comp = cellVal(r.c?.[0]);
+        const cnt = cellVal(r.c?.[1]);
+        if (comp && cnt) refHeadcountMap[comp] = cnt;
+      });
+    }
+
+    // 2. 用 Query 搵出分隊欄、分數資料，以及直接用 "選擇評語" / "其他評語" 查出 comment
+    async function loadScoresAndCommentsQuery() {
+      // 先查出整張表結構，搵出分隊編號對應欄字母（例如 M -> 162, O -> 220...）
+      const fullGviz = await runGvizQuery(TAB_SCORES, "select *");
+      const allRows = fullGviz.table.rows || [];
+      companyColsList = [];
+
+      // 從 cols label 搵分隊欄
+      (fullGviz.table.cols || []).forEach((col, idx) => {
+        if (idx >= 2 && col.label) {
+          const m = col.label.trim().match(/^(\d+[A-Za-z]?)$/);
+          if (m) {
+            companyColsList.push({
+              company: m[1],
+              colIndex: idx,
+              colLetter: colIdxToLetter(idx)
+            });
+          }
+        }
+      });
+
+      // 若 cols label 無分隊編號，從資料列搵第一個分隊編號列（唔用寫死 row 號，搵第一個含分隊編號嘅列）
+      if (companyColsList.length === 0) {
+        const teamHeaderRow = allRows.find(r =>
+          (r.c || []).slice(2).some(c => /^\d+[A-Za-z]?$/.test(cellVal(c)))
+        );
+        if (teamHeaderRow) {
+          (teamHeaderRow.c || []).forEach((c, idx) => {
+            const v = cellVal(c);
+            if (idx >= 2 && /^\d+[A-Za-z]?$/.test(v)) {
+              companyColsList.push({
+                company: v,
+                colIndex: idx,
+                colLetter: colIdxToLetter(idx)
+              });
+            }
+          });
+        }
+      }
+
+      if (companyColsList.length === 0) {
+        throw new Error('搵唔到分隊編號');
+      }
+
+      sheetScoreData = {};
+      remarksByCompany = {};
+      companyColsList.forEach(c => {
+        sheetScoreData[c.company] = {};
+        remarksByCompany[c.company] = { selected: '', other: '', colLetter: c.colLetter };
+      });
+
+      // 直接用 Query 條件篩選包含「選擇評語」或「其他評語」嘅資料
+      const commentGviz = await runGvizQuery(
+        TAB_SCORES,
+        "select * where A contains '選擇評語' or A contains '其他評語'"
+      );
+
+      (commentGviz.table.rows || []).forEach(r => {
+        const label = cellVal(r.c?.[0]);
+        const isSelected = label.includes('選擇評語');
+        const isOther = label.includes('其他評語');
+
+        companyColsList.forEach(comp => {
+          const txt = cellVal(r.c?.[comp.colIndex]);
+          if (!txt) return;
+          if (isSelected) remarksByCompany[comp.company].selected = txt;
+          if (isOther) remarksByCompany[comp.company].other = txt;
+        });
+      });
+
+      // 讀取分數資料（排除包含選擇評語/其他評語嘅列）
+      allRows.forEach(r => {
+        const c = r.c || [];
+        const k = cellVal(c[0]) || cellVal(c[1]);
+        if (!k || k.includes('選擇評語') || k.includes('其他評語')) return;
+
+        companyColsList.forEach(comp => {
+          const num = Number(cellVal(c[comp.colIndex]));
+          if (!isNaN(num)) {
+            sheetScoreData[comp.company][k] = num;
+          }
+        });
+      });
+    }
+
+    function renderSheet(companyId) {
+      document.getElementById('displayCompany').textContent = companyId;
+
+      const refCount = refHeadcountMap[companyId] || '';
+      document.getElementById('headcountInput').value = refCount;
+      document.getElementById('displayHeadcount').textContent = refCount || '\u00A0';
+
+      const scores = sheetScoreData[companyId] || {};
+
+      const mainTbody = document.getElementById('mainScoreTableBody');
+      mainTbody.innerHTML = '';
+
+      MAIN_ITEMS.forEach(row => {
+        const tr = document.createElement('tr');
+        if (row.type === 'section') {
+          tr.className = 'section-row';
+          tr.innerHTML = `
+            <td class="section-code">${row.code}</td>
+            <td class="item-desc">${row.text}</td>
+            <td></td><td></td><td></td><td></td>
+          `;
+        } else {
+          const mark = Number(scores[row.code]) || 0;
+          tr.innerHTML = `
+            <td class="item-code">${row.code}</td>
+            <td class="item-desc">${row.text}</td>
+            <td class="tick-cell">${mark === 1 ? '✔' : ''}</td>
+            <td class="tick-cell">${mark === 2 ? '✔' : ''}</td>
+            <td class="tick-cell">${mark === 3 ? '✔' : ''}</td>
+            <td class="tick-cell">${mark === 4 ? '✔' : ''}</td>
+          `;
+        }
+        mainTbody.appendChild(tr);
+      });
+
+      const cmdTbody = document.getElementById('commanderScoreTableBody');
+      cmdTbody.innerHTML = '';
+
+      COMMANDER_ITEMS.forEach(item => {
+        let mark = 0;
+        for (const k of item.keys) {
+          if (scores[k] !== undefined) {
+            mark = Number(scores[k]) || 0;
+            break;
+          }
+        }
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="item-code"></td>
+          <td class="item-desc">${item.text}</td>
+          <td class="tick-cell">${mark === 1 ? '✔' : ''}</td>
+          <td class="tick-cell">${mark === 2 ? '✔' : ''}</td>
+          <td class="tick-cell">${mark === 3 ? '✔' : ''}</td>
+          <td class="tick-cell">${mark === 4 ? '✔' : ''}</td>
+        `;
+        cmdTbody.appendChild(tr);
+      });
+
+      const rObj = remarksByCompany[companyId] || { selected: '', other: '', colLetter: '?' };
+      const lines = [];
+      if (rObj.selected) lines.push(rObj.selected);
+      if (rObj.other) lines.push(rObj.other);
+      document.getElementById('remarksContent').textContent = lines.join('\n');
+
+      const statusBar = document.getElementById('statusBar');
+      statusBar.textContent = `✅ 分隊 ${companyId}（${rObj.colLetter}欄）｜ 選擇評語：${rObj.selected ? '有' : '無'} ｜ 其他評語：${rObj.other ? '有' : '無'}`;
+      statusBar.style.color = '#1e7e34';
+    }
+
+    async function initApp() {
+      const statusBar = document.getElementById('statusBar');
+      try {
+        await Promise.allSettled([loadRefQuery(), loadScoresAndCommentsQuery()]);
+        if (companyColsList.length === 0) throw new Error('未能載入分隊資料');
+
+        const select = document.getElementById('companySelect');
+        select.innerHTML = '';
+        companyColsList.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.company;
+          opt.textContent = `${c.company} 隊 (${c.colLetter}欄)`;
+          select.appendChild(opt);
+        });
+
+        renderSheet(companyColsList[0].company);
+      } catch (err) {
+        statusBar.textContent = `⚠️ ${err.message}（請確認 Google Sheet 已開啟「知道連結的任何人均可檢視」）`;
+        statusBar.style.color = '#d93025';
+      }
+    }
+
+    document.getElementById('companySelect').addEventListener('change', (e) => renderSheet(e.target.value));
+    document.getElementById('headcountInput').addEventListener('input', (e) => {
+      document.getElementById('displayHeadcount').textContent = e.target.value || '\u00A0';
+    });
+    document.getElementById('judgeInput').addEventListener('input', (e) => {
+      document.getElementById('displayJudge').textContent = e.target.value || '\u00A0';
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
