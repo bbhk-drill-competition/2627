@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>步操比賽 2026-27 總表 v1</title>
+  <title>步操比賽 2026-27 總表</title>
   <style>
     * {
       box-sizing: border-box;
@@ -86,7 +86,6 @@
       min-width: 68px;
     }
 
-    /* 第一欄：項目名稱 */
     td.label-col, th.label-col {
       text-align: left;
       min-width: 120px;
@@ -106,7 +105,6 @@
       font-weight: 500;
     }
 
-    /* 制服 / 技巧 藍色字樣 */
     tr.group-row td.label-col {
       color: #1a56db;
       text-decoration: underline;
@@ -119,7 +117,6 @@
       background-color: #ffffff;
     }
 
-    /* 子項目（前排/中排/後排、主評判等）預設淡紅底 */
     tr.sub-row td.label-col {
       text-align: right;
       padding-right: 12px;
@@ -131,14 +128,12 @@
       background-color: #e6b8af;
     }
 
-    /* 已剔選：綠色底 + 粗體剔號 */
     td.checked-cell {
       background-color: #b7e1cd !important;
       color: #000000;
       font-weight: 700;
     }
 
-    /* 整隊完成時 Company 格亦標示綠底 */
     td.company-done {
       background-color: #b7e1cd !important;
       font-weight: 700;
@@ -206,13 +201,11 @@
       }
     }
 
-    // 找出每個組別區塊（例如「會長盃（中級組）」、「主席盃（初級組）」）
     function extractSections(grid) {
       const sections = [];
       for (let r = 0; r < grid.length; r++) {
         const title = grid[r][0] || '';
         if (title.includes('會長盃') || title.includes('主席盃')) {
-          // 往下搵到下一個組別或表尾
           let endRow = grid.length;
           for (let next = r + 1; next < grid.length; next++) {
             const nextTitle = grid[next][0] || '';
@@ -237,6 +230,14 @@
       return val === '✔' || val === '✓' || val.toUpperCase() === 'TRUE';
     }
 
+    // 計出單一 row 最後一個非空 cell 嘅欄 index（若全空則回傳 -1）
+    function getLastNonEmptyCol(row) {
+      for (let c = row.length - 1; c >= 0; c--) {
+        if ((row[c] || '') !== '') return c;
+      }
+      return -1;
+    }
+
     function renderSections(grid) {
       const app = document.getElementById('app');
       const sections = extractSections(grid);
@@ -249,28 +250,18 @@
       let html = '';
 
       sections.forEach(sec => {
-        // 搵出 Company 列，決定呢個組別有幾多個有效 column
-        const companyRow = sec.rows.find(row => row[0] === 'Company') || [];
-        let maxColIndex = 0;
-        sec.rows.forEach(row => {
-          for (let c = 1; c < row.length; c++) {
-            if (row[c] !== '') {
-              if (c > maxColIndex) maxColIndex = c;
-            }
-          }
-        });
+        // 搵出各 row 嘅最尾非空欄，決定呢個組別最大需要幾多欄
+        const rowLastCols = sec.rows.map(r => getLastNonEmptyCol(r));
+        const sectionMaxCol = Math.max(0, ...rowLastCols);
 
-        // 過濾出實際有內容嘅 row（保留有效結構，剔除多餘尾端全空列）
+        // 只保留有內容嘅 row，以及夾喺中間嘅分隔空 row
         const activeRows = sec.rows.filter((row, idx) => {
-          const label = row[0] || '';
-          const hasAnyCell = row.slice(1, maxColIndex + 1).some(v => v !== '');
-          // 保留有 label 或有剔號/資料嘅列，以及中間分隔空列
-          if (label !== '' || hasAnyCell) return true;
-          const hasNextContent = sec.rows.slice(idx + 1).some(r => (r[0] || '') !== '' || r.slice(1, maxColIndex + 1).some(v => v !== ''));
-          return hasNextContent;
+          if (rowLastCols[idx] >= 0) return true;
+          const hasBefore = rowLastCols.slice(0, idx).some(v => v >= 0);
+          const hasAfter = rowLastCols.slice(idx + 1).some(v => v >= 0);
+          return hasBefore && hasAfter;
         });
 
-        // 找出所有子項目列，用嚟判斷邊一隊已經全部剔齊
         const subRows = activeRows.filter(r => ['前排', '中排', '後排', '主評判', '第二評判', '嘉賓評判'].includes(r[0]));
 
         html += `<section class="section-block">`;
@@ -280,11 +271,11 @@
         activeRows.forEach(row => {
           const rawLabel = row[0] || '';
           const label = normalizeLabel(rawLabel);
+          const lastCol = getLastNonEmptyCol(row);
 
-          // 整列全空 -> 分隔列
-          const sliceVals = row.slice(1, maxColIndex + 1);
-          if (label === '' && sliceVals.every(v => v === '')) {
-            html += `<tr class="gap-row"><td colspan="${maxColIndex + 1}"></td></tr>`;
+          // 中間分隔空列
+          if (lastCol < 0) {
+            html += `<tr class="gap-row"><td colspan="${sectionMaxCol + 1}"></td></tr>`;
             return;
           }
 
@@ -297,15 +288,17 @@
           else if (isGroupRow) trClass = 'group-row';
           else if (isSubRow) trClass = 'sub-row';
 
+          // 每列只出到該列最後一個有內容嘅欄（最少出到第一欄 label）
+          const colsToRender = Math.max(1, lastCol + 1);
+
           html += `<tr class="${trClass}">`;
           html += `<td class="label-col">${escapeHtml(label)}</td>`;
 
-          for (let c = 1; c <= maxColIndex; c++) {
+          for (let c = 1; c < colsToRender; c++) {
             const val = row[c] || '';
             const checked = isChecked(val);
 
             if (isCompanyRow) {
-              // 若該 column 喺所有子項目列都係已剔選，Company 格加綠底
               const allDone = subRows.length > 0 && subRows.every(sr => isChecked(sr[c] || ''));
               html += `<td class="${allDone ? 'company-done' : ''}">${escapeHtml(val)}</td>`;
             } else if (isSubRow) {
