@@ -183,9 +183,22 @@
         const txt = await res.text();
         const json = JSON.parse(txt.substring(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
 
-        const grid = (json.table.rows || []).map(r =>
-          (r.c || []).map(c => (c && c.f != null ? String(c.f) : (c && c.v != null ? String(c.v) : '')).trim())
-        );
+        const cols = json.table.cols || [];
+        const rows = json.table.rows || [];
+
+        const grid = [];
+
+        // 將 gviz 當成 header 嘅第 1 列還原返入 grid 最前面
+        const headerRow = cols.map(c => (c && c.label ? String(c.label).trim() : ''));
+        if (headerRow.some(v => v !== '')) {
+          grid.push(headerRow);
+        }
+
+        rows.forEach(r => {
+          grid.push(
+            (r.c || []).map(c => (c && c.f != null ? String(c.f) : (c && c.v != null ? String(c.v) : '')).trim())
+          );
+        });
 
         renderSections(grid);
         status.textContent = `最後更新：${new Date().toLocaleTimeString('zh-HK')}（每 30 秒自動更新）`;
@@ -230,7 +243,6 @@
       return val === '✔' || val === '✓' || val.toUpperCase() === 'TRUE';
     }
 
-    // 計出單一 row 最後一個非空 cell 嘅欄 index（若全空則回傳 -1）
     function getLastNonEmptyCol(row) {
       for (let c = row.length - 1; c >= 0; c--) {
         if ((row[c] || '') !== '') return c;
@@ -250,11 +262,9 @@
       let html = '';
 
       sections.forEach(sec => {
-        // 搵出各 row 嘅最尾非空欄，決定呢個組別最大需要幾多欄
         const rowLastCols = sec.rows.map(r => getLastNonEmptyCol(r));
         const sectionMaxCol = Math.max(0, ...rowLastCols);
 
-        // 只保留有內容嘅 row，以及夾喺中間嘅分隔空 row
         const activeRows = sec.rows.filter((row, idx) => {
           if (rowLastCols[idx] >= 0) return true;
           const hasBefore = rowLastCols.slice(0, idx).some(v => v >= 0);
@@ -273,7 +283,6 @@
           const label = normalizeLabel(rawLabel);
           const lastCol = getLastNonEmptyCol(row);
 
-          // 中間分隔空列
           if (lastCol < 0) {
             html += `<tr class="gap-row"><td colspan="${sectionMaxCol + 1}"></td></tr>`;
             return;
@@ -288,7 +297,6 @@
           else if (isGroupRow) trClass = 'group-row';
           else if (isSubRow) trClass = 'sub-row';
 
-          // 每列只出到該列最後一個有內容嘅欄（最少出到第一欄 label）
           const colsToRender = Math.max(1, lastCol + 1);
 
           html += `<tr class="${trClass}">`;
